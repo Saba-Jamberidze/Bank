@@ -8,12 +8,12 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 Console.InputEncoding = System.Text.Encoding.UTF8;
 
 // ობიექტების აწყობა: ფაილი -> რეპოზიტორია -> სერვისი -> მენიუ
-var repository = new Repository<BankAccount>(new JsonFileService<BankAccount>("accounts.json"));
-var accountService = new AccountService(repository);
+var repository = new Repository<Client>(new JsonFileService<Client>("clients.json"));
+var clientService = new ClientService(repository);
 
 try
 {
-    new MainMenu(accountService).Run();
+    new MainMenu(clientService).Run();
 }
 catch (Exception ex)
 {

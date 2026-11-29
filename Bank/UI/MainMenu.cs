@@ -7,13 +7,12 @@ namespace Bank.UI;
 public class MainMenu
 {
     private static readonly string[] Options = { "შესვლა", "რეგისტრაცია" };
-    private static readonly string[] AccountTypes = { "სადებეტო (Debit)", "საკრედიტო (Credit)" };
 
-    private readonly AccountService accountService;
+    private readonly ClientService clientService;
 
-    public MainMenu(AccountService accountService)
+    public MainMenu(ClientService clientService)
     {
-        this.accountService = accountService;
+        this.clientService = clientService;
     }
 
     /// <summary>Main loop until the user exits the program.</summary>
@@ -55,15 +54,15 @@ public class MainMenu
         string username = ConsoleInput.ReadText("მომხმარებლის სახელი");
         string password = ConsoleInput.ReadText("პაროლი");
 
-        BankAccount? account = accountService.Login(username, password);
-        if (account is null)
+        Client? client = clientService.Login(username, password);
+        if (client is null)
         {
             Console.WriteLine("სახელი ან პაროლი არასწორია.");
             ConsoleInput.Pause();
             return;
         }
 
-        new AccountMenu(accountService, account).Run();
+        new ClientMenu(clientService, client).Run();
     }
 
     private void Register()
@@ -71,12 +70,33 @@ public class MainMenu
         Console.Clear();
 
         // ყოველ ველს ვამოწმებთ მაშინვე, რომ არასწორზე მხოლოდ ის ველი გასწორდეს
+        string name = ConsoleInput.ReadValid(() => ConsoleInput.ReadText("სახელი"), Client.ValidateName);
+        string lastName = ConsoleInput.ReadValid(() => ConsoleInput.ReadText("გვარი"), Client.ValidateName);
+
+        string personalNumber = ConsoleInput.ReadValid(
+            () => ConsoleInput.ReadText("პირადი ნომერი (11 ციფრი)"),
+            value =>
+            {
+                Client.ValidatePersonalNumber(value);
+                if (clientService.IsPersonalNumberTaken(value))
+                {
+                    throw new ArgumentException("ამ პირადი ნომრით მომხმარებელი უკვე არსებობს.");
+                }
+            });
+
+        // ტელეფონში ინტერვალებს ვშლით, მაგ. "599 12 34 56" -> "599123456"
+        string phone = ConsoleInput.ReadValid(
+            () => ConsoleInput.ReadText("ტელეფონი (მაგ. 599123456)").Replace(" ", ""),
+            Client.ValidatePhone);
+
+        string email = ConsoleInput.ReadValid(() => ConsoleInput.ReadText("ელფოსტა"), Client.ValidateEmail);
+
         string username = ConsoleInput.ReadValid(
             () => ConsoleInput.ReadText("მომხმარებლის სახელი (3-20 სიმბოლო)"),
             value =>
             {
-                BankAccount.ValidateUsername(value);
-                if (accountService.IsUsernameTaken(value))
+                Client.ValidateUsername(value);
+                if (clientService.IsUsernameTaken(value))
                 {
                     throw new ArgumentException("ეს მომხმარებლის სახელი დაკავებულია.");
                 }
@@ -84,30 +104,13 @@ public class MainMenu
 
         string password = ConsoleInput.ReadValid(
             () => ConsoleInput.ReadText("პაროლი (მინიმუმ 4 სიმბოლო)"),
-            AccountService.ValidatePassword);
+            ClientService.ValidatePassword);
 
-        Console.WriteLine("\nანგარიშის ტიპი:");
-        for (int i = 0; i < AccountTypes.Length; i++)
-        {
-            Console.WriteLine($"  {i + 1}. {AccountTypes[i]}");
-        }
-
-        int typeChoice = ConsoleInput.ReadValid(
-            () => int.TryParse(ConsoleInput.ReadText("არჩევანი (1 ან 2)"), out int n) ? n : 0,
-            n =>
-            {
-                if (n < 1 || n > AccountTypes.Length)
-                {
-                    throw new ArgumentException("აირჩიე 1 ან 2.");
-                }
-            });
-
-        AccountKind kind = typeChoice == 1 ? AccountKind.Debit : AccountKind.Credit;
-        BankAccount account = accountService.Register(username, password, kind);
+        Client client = clientService.Register(name, lastName, personalNumber, phone, email, username, password);
 
         // რეგისტრაციის შემდეგ ავტომატურად შედის სისტემაში
-        Console.WriteLine("\nანგარიში შეიქმნა!");
+        Console.WriteLine("\nრეგისტრაცია წარმატებულია! ბარათი გახსენი მენიუდან.");
         ConsoleInput.Pause();
-        new AccountMenu(accountService, account).Run();
+        new ClientMenu(clientService, client).Run();
     }
 }

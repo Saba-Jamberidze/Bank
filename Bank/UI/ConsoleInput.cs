@@ -128,4 +128,36 @@ public static class ConsoleInput
 
         Pause();
     }
+
+    /// <summary>
+    /// Shows a numbered list and returns the chosen index. An empty list or Enter
+    /// throws <see cref="BackException"/>.
+    /// </summary>
+    public static int ChooseIndex<T>(string title, IReadOnlyList<T> items, Func<T, string> label)
+    {
+        if (items.Count == 0)
+        {
+            Console.WriteLine("სია ცარიელია.");
+            Pause();
+            throw new BackException();
+        }
+
+        Console.WriteLine($"\n{title}");
+        for (int i = 0; i < items.Count; i++)
+        {
+            Console.WriteLine($"  {i + 1}. {label(items[i])}");
+        }
+
+        while (true)
+        {
+            Console.Write($"არჩევანი (1-{items.Count}, Enter - უკან): ");
+            string input = ReadLineOrBack();
+            if (int.TryParse(input, out int value) && value >= 1 && value <= items.Count)
+            {
+                return value - 1;
+            }
+
+            Console.WriteLine("არასწორი არჩევანია.");
+        }
+    }
 }

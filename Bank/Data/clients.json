@@ -1,0 +1,22 @@
+[
+  {
+    "Id": "49a65ce8-fd01-46c3-b1fd-2bfa8c0261ff",
+    "Name": "საბა",
+    "LastName": "ჯამბერიძე",
+    "PersonalNumber": "01351001515",
+    "Phone": "511256955",
+    "Email": "sabajamberidze@gmail.com",
+    "Username": "saba",
+    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Cards": [
+      {
+        "type": "credit",
+        "TypeName": "საკრედიტო (Credit)",
+        "MinimumBalance": -1000,
+        "RulesInfo": "საკრედიტო ლიმიტი: 1000 GEL (ბალანსი -1000-მდე შეიძლება ჩავიდეს).",
+        "Number": "5545670703456025",
+        "Balance": 0
+      }
+    ]
+  }
+]
