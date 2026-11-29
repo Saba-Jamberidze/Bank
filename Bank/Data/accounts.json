@@ -1,0 +1,11 @@
+[
+  {
+    "type": "debit",
+    "TypeName": "სადებეტო (Debit)",
+    "RulesInfo": "ბალანსი 0-ზე ქვემოთ ვერ დაეშვება (მხოლოდ საკუთარი თანხის ხარჯვა).",
+    "Id": "53db806d-9810-41fb-a4f3-c990277e9795",
+    "Username": "saba_jamberidze",
+    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Balance": 0
+  }
+]
