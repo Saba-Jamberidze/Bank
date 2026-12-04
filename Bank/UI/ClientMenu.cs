@@ -39,7 +39,7 @@ public class ClientMenu
     }
 
     /// <summary>Menu loop until the client logs out or deletes the account.</summary>
-    public void Run()
+    public async Task RunAsync()
     {
         while (!deleted)
         {
@@ -47,17 +47,17 @@ public class ClientMenu
             switch (choice)
             {
                 case 1: ConsoleInput.Execute(ShowCards); break;
-                case 2: ConsoleInput.Execute(OpenCard); break;
-                case 3: ConsoleInput.Execute(Deposit); break;
-                case 4: ConsoleInput.Execute(Withdraw); break;
-                case 5: ConsoleInput.Execute(Transfer); break;
+                case 2: await ConsoleInput.ExecuteAsync(OpenCardAsync); break;
+                case 3: await ConsoleInput.ExecuteAsync(DepositAsync); break;
+                case 4: await ConsoleInput.ExecuteAsync(WithdrawAsync); break;
+                case 5: await ConsoleInput.ExecuteAsync(TransferAsync); break;
                 case 6: ConsoleInput.Execute(ShowHistory); break;
                 case 7: ConsoleInput.Execute(ShowStatistics); break;
-                case 8: ConsoleInput.Execute(RequestLoan); break;
-                case 9: ConsoleInput.Execute(ShowLoans); break;
-                case 10: ConsoleInput.Execute(CloseCard); break;
+                case 8: await ConsoleInput.ExecuteAsync(RequestLoanAsync); break;
+                case 9: await ConsoleInput.ExecuteAsync(ShowLoansAsync); break;
+                case 10: await ConsoleInput.ExecuteAsync(CloseCardAsync); break;
                 case 11: ConsoleInput.Execute(ShowProfile); break;
-                case 12: ConsoleInput.Execute(DeleteClient); break;
+                case 12: await ConsoleInput.ExecuteAsync(DeleteClientAsync); break;
                 case 0: return;
             }
         }
@@ -109,7 +109,7 @@ public class ClientMenu
         Console.WriteLine($"\nჯამური ბალანსი ყველა ბარათზე: {client.TotalBalance:F2} GEL");
     }
 
-    private void OpenCard()
+    private async Task OpenCardAsync()
     {
         Console.WriteLine("\nბარათის ტიპი:");
         for (int i = 0; i < CardTypes.Length; i++)
@@ -128,31 +128,31 @@ public class ClientMenu
             });
 
         CardKind kind = choice == 1 ? CardKind.Debit : CardKind.Credit;
-        Card card = clientService.OpenCard(client, kind);
+        Card card = await clientService.OpenCardAsync(client, kind);
 
         Console.WriteLine($"\nბარათი გაიხსნა: {card.FormattedNumber}");
         Console.WriteLine($"წესები: {card.RulesInfo}");
     }
 
-    private void Deposit()
+    private async Task DepositAsync()
     {
         Card card = ChooseCard("აირჩიე ბარათი:");
 
         // ვალიდაციად ვიყენებთ თვითონ შეტანას: არასწორ თანხაზე იგივე ველს ისევ ვკითხულობთ
-        ConsoleInput.ReadValid(
+        await ConsoleInput.ReadValidAsync(
             () => ConsoleInput.ReadAmount("შესატანი თანხა"),
-            value => clientService.Deposit(card, value));
+            value => clientService.DepositAsync(card, value));
 
         ConsoleStyle.Success($"თანხა შეტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
     }
 
-    private void Withdraw()
+    private async Task WithdrawAsync()
     {
         Card card = ChooseCard("აირჩიე ბარათი:");
         Console.WriteLine($"წესები: {card.RulesInfo}");
 
         decimal amount = ConsoleInput.ReadAmount("გამოსატანი თანხა");
-        if (clientService.Withdraw(card, amount))
+        if (await clientService.WithdrawAsync(card, amount))
         {
             ConsoleStyle.Success($"თანხა გამოტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
         }
@@ -162,7 +162,7 @@ public class ClientMenu
         }
     }
 
-    private void CloseCard()
+    private async Task CloseCardAsync()
     {
         Card card = ChooseCard("რომელი ბარათი დავხუროთ:");
 
@@ -171,13 +171,13 @@ public class ClientMenu
             throw new ArgumentException("ამ ბარათზე გაქვს განხილვაში მყოფი ან გადასახდელი სესხი.");
         }
 
-        clientService.CloseCard(client, card);
+        await clientService.CloseCardAsync(client, card);
         Console.WriteLine("ბარათი დაიხურა.");
     }
 
     private void ShowProfile() => Console.WriteLine($"\n{client.GetInfo()}");
 
-    private void DeleteClient()
+    private async Task DeleteClientAsync()
     {
         // წაშლით სესხის დავალიანება არ უნდა გაქრეს
         if (loanService.HasOpenLoan(client))
@@ -188,7 +188,7 @@ public class ClientMenu
         Console.WriteLine("ყურადღება: მომხმარებელი და ყველა ბარათი სამუდამოდ წაიშლება.");
         string answer = ConsoleInput.ReadText("დასადასტურებლად დაწერე: დიახ");
 
-        if (answer.Equals("დიახ", StringComparison.OrdinalIgnoreCase) && clientService.DeleteClient(client))
+        if (answer.Equals("დიახ", StringComparison.OrdinalIgnoreCase) && await clientService.DeleteClientAsync(client))
         {
             deleted = true;
             Console.WriteLine("მომხმარებელი წაიშალა.");
@@ -199,7 +199,7 @@ public class ClientMenu
         }
     }
 
-    private void Transfer()
+    private async Task TransferAsync()
     {
         Card from = ChooseCard("საიდან გადარიცხო:");
         Console.WriteLine($"წესები: {from.RulesInfo}");
@@ -221,7 +221,7 @@ public class ClientMenu
             return;
         }
 
-        if (clientService.Transfer(client, from, toNumber, amount, out _))
+        if (await clientService.TransferAsync(client, from, toNumber, amount))
         {
             ConsoleStyle.Success($"გადარიცხვა შესრულდა. ახალი ბალანსი: {from.Balance:F2} GEL");
         }
@@ -251,7 +251,6 @@ public class ClientMenu
     }
 
     /// <summary>Georgian label of a transaction type.</summary>
-    /// <summary>Georgian label of a transaction type.</summary>
     private static string TypeLabel(TransactionType type) => type switch
     {
         TransactionType.Deposit => "შეტანა",
@@ -263,7 +262,7 @@ public class ClientMenu
         _ => "?"
     };
 
-    private void RequestLoan()
+    private async Task RequestLoanAsync()
     {
         Card card = ChooseCard("რომელ ბარათზე ჩაირიცხოს სესხი:");
         Console.WriteLine($"პირობები: თანხა {LoanService.MinAmount:F0}-{LoanService.MaxAmount:F0} GEL, " +
@@ -288,11 +287,11 @@ public class ClientMenu
             return;
         }
 
-        loanService.RequestLoan(client, card, amount, months);
+        await loanService.RequestLoanAsync(client, card, amount, months);
         Console.WriteLine("მოთხოვნა გაიგზავნა და ადმინის დადასტურებას ელოდება.");
     }
 
-    private void ShowLoans()
+    private async Task ShowLoansAsync()
     {
         List<Loan> loans = loanService.GetLoansOf(client);
         int index = ConsoleInput.ChooseIndex("ჩემი სესხები:", loans, Display.LoanLabel);
@@ -308,7 +307,7 @@ public class ClientMenu
         Console.WriteLine($"მომდევნო თვიური გადასახადი: {loan.MonthlyPayment:F2} GEL");
 
         Card card = ChooseCard("რომელი ბარათიდან გადაიხადო:");
-        if (loanService.PayInstallment(loan, card))
+        if (await loanService.PayInstallmentAsync(loan, card))
         {
             ConsoleStyle.Success(loan.Status == LoanStatus.Paid
             ? "სესხი სრულად დაიფარა!"

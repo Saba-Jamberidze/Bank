@@ -39,7 +39,7 @@ public class ClientService
         repository.GetAll().Any(c => c.PersonalNumber == personalNumber);
 
     /// <summary>Creates and saves a new client. Throws <see cref="ArgumentException"/> on invalid data.</summary>
-    public Client Register(string name, string lastName, string personalNumber, string phone,
+    public async Task<Client> RegisterAsync(string name, string lastName, string personalNumber, string phone,
                            string email, string username, string password)
     {
         if (IsUsernameTaken(username))
@@ -56,7 +56,7 @@ public class ClientService
 
         // მონაცემების სისწორეს Client-ის კონსტრუქტორი ამოწმებს
         var client = new Client(name, lastName, personalNumber, phone, email, username, Hash(password));
-        repository.Add(client);
+        await repository.AddAsync(client);
         return client;
     }
 
@@ -76,7 +76,7 @@ public class ClientService
     }
 
     /// <summary>Opens a new card with a unique number for the client.</summary>
-    public Card OpenCard(Client client, CardKind kind)
+    public async Task<Card> OpenCardAsync(Client client, CardKind kind)
     {
         string number = GenerateCardNumber(kind);
 
@@ -84,7 +84,7 @@ public class ClientService
         Card card = kind == CardKind.Debit ? new DebitCard(number) : new CreditCard(number);
 
         client.AddCard(card);
-        repository.SaveChanges();
+        await repository.SaveChangesAsync();
         return card;
     }
 
@@ -120,47 +120,47 @@ public class ClientService
     }
 
     /// <summary>Deposits money on a card, saves the file and records the transaction.</summary>
-    public void Deposit(Card card, decimal amount)
+    public async Task DepositAsync(Card card, decimal amount)
     {
         card.Deposit(amount);
-        repository.SaveChanges();
-        transactionRepository.Add(new Transaction(TransactionType.Deposit, card.Number, amount, "შეტანა"));
+        await repository.SaveChangesAsync();
+        await transactionRepository.AddAsync(new Transaction(TransactionType.Deposit, card.Number, amount, "შეტანა"));
     }
 
     /// <summary>Withdraws money (if the rules allow), saves and records. Returns false if not allowed.</summary>
-    public bool Withdraw(Card card, decimal amount)
+    public async Task<bool> WithdrawAsync(Card card, decimal amount)
     {
         bool success = card.Withdraw(amount);
         if (success)
         {
-            repository.SaveChanges();
-            transactionRepository.Add(new Transaction(TransactionType.Withdrawal, card.Number, amount, "გამოტანა"));
+            await repository.SaveChangesAsync();
+            await transactionRepository.AddAsync(new Transaction(TransactionType.Withdrawal, card.Number, amount, "გამოტანა"));
         }
 
         return success;
     }
 
     /// <summary>Adds money to a card as a system operation (e.g. loan payout) and records it.</summary>
-    public void CreditMoney(Card card, decimal amount, TransactionType type, string description)
+    public async Task CreditMoneyAsync(Card card, decimal amount, TransactionType type, string description)
     {
         card.Deposit(amount);
-        repository.SaveChanges();
-        transactionRepository.Add(new Transaction(type, card.Number, amount, description));
+        await repository.SaveChangesAsync();
+        await transactionRepository.AddAsync(new Transaction(type, card.Number, amount, description));
     }
 
     /// <summary>
     /// Takes money from a card as a system operation (e.g. loan repayment) and records it.
     /// Returns false if the card rules do not allow it.
     /// </summary>
-    public bool DebitMoney(Card card, decimal amount, TransactionType type, string description)
+    public async Task<bool> DebitMoneyAsync(Card card, decimal amount, TransactionType type, string description)
     {
         if (!card.Withdraw(amount))
         {
             return false;
         }
 
-        repository.SaveChanges();
-        transactionRepository.Add(new Transaction(type, card.Number, amount, description));
+        await repository.SaveChangesAsync();
+        await transactionRepository.AddAsync(new Transaction(type, card.Number, amount, description));
         return true;
     }
 
@@ -190,26 +190,26 @@ public class ClientService
     /// Transfers money between two cards (possibly of different clients).
     /// Returns false when the sender's card rules do not allow the withdrawal.
     /// </summary>
-    public bool Transfer(Client sender, Card from, string toNumber, decimal amount, out string receiverName)
+    // async მეთოდს out პარამეტრი არ შეიძლება ჰქონდეს, ამიტომ receiverName-ს მენიუ თვითონ იღებს FindCard-ით
+    public async Task<bool> TransferAsync(Client sender, Card from, string toNumber, decimal amount)
     {
-        receiverName = string.Empty;
         ValidateTransferTarget(from, toNumber);
 
         (Client Owner, Card Card) target = FindCard(toNumber)!.Value;
-        receiverName = target.Owner.FullName;
+        string receiverName = target.Owner.FullName;
 
-        // ჯერ ვიღებთ გამგზავნის ბარათიდან; თუ წესები არ უშვებს, არაფერი იცვლება
-        if (!from.Withdraw(amount))
+        // თანხის გადატანა lock-ებით ხდება (ორივე ბარათი ფიქსირებული თანმიმდევრობით იბლოკება) - deadlock-ი არ იქნება
+        if (!Card.Transfer(from, target.Card, amount))
         {
             return false;
         }
 
-        target.Card.Deposit(amount);
-        repository.SaveChanges();
+        // ფაილში ჩაწერა უკვე lock-ის გარეთაა, რადგან lock-ში await არ შეიძლება
+        await repository.SaveChangesAsync();
 
         // ორივე ბარათის ისტორიაში ვწერთ
-        transactionRepository.Add(new Transaction(TransactionType.TransferOut, from.Number, amount, $"→ {receiverName}"));
-        transactionRepository.Add(new Transaction(TransactionType.TransferIn, toNumber, amount, $"← {sender.FullName}"));
+        await transactionRepository.AddAsync(new Transaction(TransactionType.TransferOut, from.Number, amount, $"→ {receiverName}"));
+        await transactionRepository.AddAsync(new Transaction(TransactionType.TransferIn, toNumber, amount, $"← {sender.FullName}"));
         return true;
     }
 
@@ -252,7 +252,7 @@ public class ClientService
     }
 
     /// <summary>Closes a card; allowed only when its balance is exactly zero.</summary>
-    public void CloseCard(Client client, Card card)
+    public async Task CloseCardAsync(Client client, Card card)
     {
         if (card.Balance != 0)
         {
@@ -260,17 +260,17 @@ public class ClientService
         }
 
         client.RemoveCard(card);
-        repository.SaveChanges();
+        await repository.SaveChangesAsync();
     }
 
     /// <summary>Deletes the client with all cards; allowed only when every card balance is zero.</summary>
-    public bool DeleteClient(Client client)
+    public async Task<bool> DeleteClientAsync(Client client)
     {
         if (client.Cards.Any(card => card.Balance != 0))
         {
             throw new ArgumentException("წაშლამდე ყველა ბარათის ბალანსი 0 უნდა იყოს.");
         }
 
-        return repository.Delete(client.Id);
+        return await repository.DeleteAsync(client.Id);
     }
 }

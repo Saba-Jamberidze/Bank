@@ -20,26 +20,26 @@ public class MainMenu
     }
 
     /// <summary>Main loop until the user exits the program.</summary>
-    public void Run()
+    public async Task RunAsync()
     {
         while (true)
         {
             int choice = ConsoleInput.ShowMenu("ბანკი - მთავარი მენიუ", Options, "პროგრამიდან გასვლა");
             switch (choice)
             {
-                case 1: RunSafe(Login); break;
-                case 2: RunSafe(Register); break;
+                case 1: await RunSafeAsync(LoginAsync); break;
+                case 2: await RunSafeAsync(RegisterAsync); break;
                 case 0: return;
             }
         }
     }
 
     /// <summary>Runs an action; Enter (back) and invalid data are handled here.</summary>
-    private static void RunSafe(Action action)
+    private static async Task RunSafeAsync(Func<Task> action)
     {
         try
         {
-            action();
+            await action();
         }
         catch (BackException)
         {
@@ -52,7 +52,7 @@ public class MainMenu
         }
     }
 
-    private void Login()
+    private async Task LoginAsync()
     {
         Console.Clear();
         string username = ConsoleInput.ReadText("მომხმარებლის სახელი");
@@ -61,7 +61,7 @@ public class MainMenu
         // ჯერ ვამოწმებთ, ხომ არ არის ადმინი
         if (adminService.Login(username, password) is not null)
         {
-            new AdminMenu(adminService, loanService).Run();
+            await new AdminMenu(adminService, loanService).RunAsync();
             return;
         }
 
@@ -73,10 +73,10 @@ public class MainMenu
             return;
         }
 
-        new ClientMenu(clientService, loanService, client).Run();
+        await new ClientMenu(clientService, loanService, client).RunAsync();
     }
 
-    private void Register()
+    private async Task RegisterAsync()
     {
         Console.Clear();
 
@@ -117,11 +117,11 @@ public class MainMenu
             () => ConsoleInput.ReadText("პაროლი (მინიმუმ 4 სიმბოლო)"),
             ClientService.ValidatePassword);
 
-        Client client = clientService.Register(name, lastName, personalNumber, phone, email, username, password);
+        Client client = await clientService.RegisterAsync(name, lastName, personalNumber, phone, email, username, password);
 
         // რეგისტრაციის შემდეგ ავტომატურად შედის სისტემაში
         ConsoleStyle.Success("\nრეგისტრაცია წარმატებულია! ბარათი გახსენი მენიუდან.");
         ConsoleInput.Pause();
-        new ClientMenu(clientService, loanService, client).Run();
+        await new ClientMenu(clientService, loanService, client).RunAsync();
     }
 }

@@ -75,6 +75,24 @@ public static class ConsoleInput
         }
     }
 
+    /// <summary>Async version of <see cref="ReadValid{T}(Func{T}, Action{T})"/>: the validation itself may be asynchronous.</summary>
+    public static async Task<T> ReadValidAsync<T>(Func<T> read, Func<T, Task> validate)
+    {
+        while (true)
+        {
+            T value = read();
+            try
+            {
+                await validate(value);
+                return value;
+            }
+            catch (ArgumentException ex)
+            {
+                ConsoleStyle.Error($"არასწორია: {ex.Message}");
+            }
+        }
+    }
+
     /// <summary>Clears the screen, shows a numbered menu and returns the choice (0 or Enter = exit).</summary>
     public static int ShowMenu(string title, string[] options, string exitLabel)
     {
@@ -117,6 +135,25 @@ public static class ConsoleInput
         try
         {
             action();
+        }
+        catch (BackException)
+        {
+            return;
+        }
+        catch (ArgumentException ex)
+        {
+            ConsoleStyle.Error($"არასწორი მონაცემი: {ex.Message}");
+        }
+
+        Pause();
+    }
+
+    /// <summary>Async version of <see cref="Execute(Action)"/> for actions that work with files.</summary>
+    public static async Task ExecuteAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
         }
         catch (BackException)
         {

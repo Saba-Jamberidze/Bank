@@ -22,5 +22,13 @@
     "CardNumber": "5545670703456025",
     "Amount": 300,
     "Description": "← saba jamberidze"
+  },
+  {
+    "Id": "2a50518f-477b-40d8-ace2-f8e528f6bf8f",
+    "Date": "2026-12-04T12:06:44.7660363+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5119373458931415",
+    "Amount": 200,
+    "Description": "შეტანა"
   }
 ]

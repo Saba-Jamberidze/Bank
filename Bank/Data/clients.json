@@ -47,5 +47,33 @@
       }
     ],
     "IsBlocked": false
+  },
+  {
+    "Id": "cf92fcae-0b7e-4cac-b82f-205107b31987",
+    "Name": "Saba",
+    "LastName": "Jamberidze",
+    "PersonalNumber": "12345678911",
+    "Phone": "599999999",
+    "Email": "Saba@mail.com",
+    "Username": "Saba_J2",
+    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Cards": [
+      {
+        "type": "debit",
+        "TypeName": "სადებეტო (Debit)",
+        "RulesInfo": "ბალანსი 0-ზე ქვემოთ ვერ დაეშვება (მხოლოდ საკუთარი თანხის ხარჯვა).",
+        "Number": "4539917628603864",
+        "Balance": 0
+      },
+      {
+        "type": "credit",
+        "TypeName": "საკრედიტო (Credit)",
+        "MinimumBalance": -1000,
+        "RulesInfo": "საკრედიტო ლიმიტი: 1000 GEL (ბალანსი -1000-მდე შეიძლება ჩავიდეს).",
+        "Number": "5119373458931415",
+        "Balance": 200
+      }
+    ],
+    "IsBlocked": false
   }
 ]

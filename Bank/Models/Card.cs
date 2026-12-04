@@ -12,6 +12,9 @@ namespace Bank.Models;
 [JsonDerivedType(typeof(CreditCard), "credit")]
 public abstract class Card
 {
+    // ბალანსის ცვლილებას ერთდროულად ორი თრედი არ უნდა ახორციელებდეს (მასწავლებლის BankAccount-ის მსგავსად)
+    private readonly Lock balanceLock = new();
+
     /// <summary>Unique 16-digit card number.</summary>
     public string Number { get; }
 
@@ -64,7 +67,11 @@ public abstract class Card
     public void Deposit(decimal amount)
     {
         ValidateAmount(amount);
-        Balance += amount;
+
+        lock (balanceLock)
+        {
+            Balance += amount;
+        }
     }
 
     /// <summary>Takes money from the card. Returns false when the rules do not allow it.</summary>
@@ -72,14 +79,47 @@ public abstract class Card
     {
         ValidateAmount(amount);
 
-        // დარჩენილი ბალანსი არ უნდა იყოს მინიმუმზე ნაკლები
-        if (Balance - amount < MinimumBalance)
+        // შემოწმება და გამოკლება ერთ lock-ში უნდა იყოს, თორემ ორი თრედი ერთდროულად გაივლის შემოწმებას
+        lock (balanceLock)
         {
-            return false;
-        }
+            // დარჩენილი ბალანსი არ უნდა იყოს მინიმუმზე ნაკლები
+            if (Balance - amount < MinimumBalance)
+            {
+                return false;
+            }
 
-        Balance -= amount;
-        return true;
+            Balance -= amount;
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// Moves money from one card to another. Both cards are locked in a fixed order (by card number),
+    /// so two opposite transfers at the same time can never create a deadlock.
+    /// Returns false when the sender's card rules do not allow the withdrawal.
+    /// </summary>
+    public static bool Transfer(Card from, Card to, decimal amount)
+    {
+        ValidateAmount(amount);
+
+        // ყოველთვის ჯერ "პატარა" ნომრის ბარათს ვბლოკავთ - ბლოკირების თანმიმდევრობა ყველა თრედში ერთნაირია
+        Card first = string.CompareOrdinal(from.Number, to.Number) < 0 ? from : to;
+        Card second = first == from ? to : from;
+
+        lock (first.balanceLock)
+        {
+            lock (second.balanceLock)
+            {
+                // Lock რეენტრანტულია: Withdraw/Deposit იგივე თრედიდან თავის lock-ს ისევ იღებს
+                if (!from.Withdraw(amount))
+                {
+                    return false;
+                }
+
+                to.Deposit(amount);
+                return true;
+            }
+        }
     }
 
     /// <summary>Text with the main card information.</summary>

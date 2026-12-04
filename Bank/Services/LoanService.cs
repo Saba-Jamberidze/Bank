@@ -53,7 +53,7 @@ public class LoanService
     }
 
     /// <summary>Creates a pending loan request for the client.</summary>
-    public Loan RequestLoan(Client client, Card payoutCard, decimal amount, int months)
+    public async Task<Loan> RequestLoanAsync(Client client, Card payoutCard, decimal amount, int months)
     {
         ValidateAmount(amount);
         ValidateMonths(months);
@@ -65,7 +65,7 @@ public class LoanService
 
         var loan = new Loan(client.Id, payoutCard.Number, amount, AnnualRatePercent,
                             months, CalculateMonthlyPayment(amount, months));
-        loanRepository.Add(loan);
+        await loanRepository.AddAsync(loan);
         return loan;
     }
 
@@ -89,7 +89,7 @@ public class LoanService
         loanRepository.GetAll().Any(loan => loan.IsOpen && loan.CardNumber == cardNumber);
 
     /// <summary>Approves a loan and pays the money to the chosen card.</summary>
-    public void Approve(Loan loan)
+    public async Task ApproveAsync(Loan loan)
     {
         if (loan.Status != LoanStatus.Pending)
         {
@@ -99,20 +99,20 @@ public class LoanService
         var target = clientService.FindCard(loan.CardNumber)
             ?? throw new ArgumentException("კლიენტის ბარათი აღარ არსებობს.");
 
-        clientService.CreditMoney(target.Card, loan.Principal, TransactionType.LoanPayout, "სესხის ჩარიცხვა");
+        await clientService.CreditMoneyAsync(target.Card, loan.Principal, TransactionType.LoanPayout, "სესხის ჩარიცხვა");
         loan.Approve();
-        loanRepository.SaveChanges();
+        await loanRepository.SaveChangesAsync();
     }
 
     /// <summary>Rejects a pending loan.</summary>
-    public void Reject(Loan loan)
+    public async Task RejectAsync(Loan loan)
     {
         loan.Reject();
-        loanRepository.SaveChanges();
+        await loanRepository.SaveChangesAsync();
     }
 
     /// <summary>Pays one monthly installment from the card. Returns false if the card rules do not allow it.</summary>
-    public bool PayInstallment(Loan loan, Card card)
+    public async Task<bool> PayInstallmentAsync(Loan loan, Card card)
     {
         if (loan.Status != LoanStatus.Approved)
         {
@@ -120,13 +120,13 @@ public class LoanService
         }
 
         string description = $"სესხის გადახდა ({loan.PaidInstallments + 1}/{loan.Months})";
-        if (!clientService.DebitMoney(card, loan.MonthlyPayment, TransactionType.LoanRepayment, description))
+        if (!await clientService.DebitMoneyAsync(card, loan.MonthlyPayment, TransactionType.LoanRepayment, description))
         {
             return false;
         }
 
         loan.RegisterPayment();
-        loanRepository.SaveChanges();
+        await loanRepository.SaveChangesAsync();
         return true;
     }
 }

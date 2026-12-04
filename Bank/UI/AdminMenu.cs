@@ -26,7 +26,7 @@ public class AdminMenu
     }
 
     /// <summary>Menu loop until the admin logs out.</summary>
-    public void Run()
+    public async Task RunAsync()
     {
         while (true)
         {
@@ -34,8 +34,8 @@ public class AdminMenu
             switch (choice)
             {
                 case 1: ConsoleInput.Execute(ShowClients); break;
-                case 2: ConsoleInput.Execute(ToggleBlock); break;
-                case 3: ConsoleInput.Execute(DecideLoans); break;
+                case 2: await ConsoleInput.ExecuteAsync(ToggleBlockAsync); break;
+                case 3: await ConsoleInput.ExecuteAsync(DecideLoansAsync); break;
                 case 4: ConsoleInput.Execute(ShowAllLoans); break;
                 case 5: ConsoleInput.Execute(ShowTransactions); break;
                 case 6: ConsoleInput.Execute(ShowStatistics); break;
@@ -83,12 +83,12 @@ public class AdminMenu
         }
     }
 
-    private void ToggleBlock()
+    private async Task ToggleBlockAsync()
     {
         int index = ConsoleInput.ChooseIndex("აირჩიე კლიენტი:", adminService.GetClients(), ClientLabel);
         Client client = adminService.GetClients()[index];
 
-        adminService.SetBlocked(client, !client.IsBlocked);
+        await adminService.SetBlockedAsync(client, !client.IsBlocked);
         if (client.IsBlocked)
         {
             ConsoleStyle.Info("კლიენტი დაიბლოკა.");
@@ -99,7 +99,7 @@ public class AdminMenu
         }
     }
 
-    private void DecideLoans()
+    private async Task DecideLoansAsync()
     {
         List<Loan> pending = loanService.GetPending();
         int index = ConsoleInput.ChooseIndex("განსახილველი სესხები:", pending,
@@ -123,12 +123,12 @@ public class AdminMenu
 
         if (decision == 1)
         {
-            loanService.Approve(loan);
+            await loanService.ApproveAsync(loan);
             ConsoleStyle.Success("სესხი დადასტურდა და თანხა ბარათზე ჩაირიცხა.");
         }
         else
         {
-            loanService.Reject(loan);
+            await loanService.RejectAsync(loan);
             ConsoleStyle.Error("სესხი უარყოფილია.");
         }
     }

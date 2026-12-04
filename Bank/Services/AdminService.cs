@@ -36,10 +36,10 @@ public class AdminService
     public Client? GetClient(Guid id) => clientRepository.GetById(id);
 
     /// <summary>Blocks or unblocks a client and saves the file.</summary>
-    public void SetBlocked(Client client, bool blocked)
+    public async Task SetBlockedAsync(Client client, bool blocked)
     {
         client.SetBlocked(blocked);
-        clientRepository.SaveChanges();
+        await clientRepository.SaveChangesAsync();
     }
 
     /// <summary>The latest transactions of all clients, newest first.</summary>

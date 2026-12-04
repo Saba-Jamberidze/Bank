@@ -27,11 +27,13 @@ public class JsonFileService<T> : IFileService<T>
     }
 
     /// <summary>Loads all items; a missing or empty file is treated as an empty list.</summary>
-    public List<T> GetListFromFile()
+    public async Task<List<T>> GetListFromFileAsync()
     {
         if (File.Exists(filePath))
         {
-            string json = File.ReadAllText(filePath);
+            // StreamReader + ReadToEndAsync: ფაილის კითხვისას თრედი არ იბლოკება
+            using StreamReader reader = new StreamReader(filePath);
+            string json = await reader.ReadToEndAsync();
             if (!string.IsNullOrWhiteSpace(json))
             {
                 return JsonSerializer.Deserialize<List<T>>(json, options) ?? new List<T>();
@@ -39,14 +41,15 @@ public class JsonFileService<T> : IFileService<T>
         }
 
         // ფაილი არ არსებობს ან ცარიელია - ვქმნით ცარიელ ფაილს
-        SaveChanges(new List<T>());
+        await SaveChangesAsync(new List<T>());
         return new List<T>();
     }
 
     /// <summary>Writes all items to the file.</summary>
-    public void SaveChanges(List<T> items)
+    public async Task SaveChangesAsync(List<T> items)
     {
         string json = JsonSerializer.Serialize(items, options);
-        File.WriteAllText(filePath, json);
+        using StreamWriter writer = new StreamWriter(filePath);
+        await writer.WriteAsync(json);
     }
 }

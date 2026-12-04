@@ -1,11 +1,11 @@
 namespace Bank.Contracts;
 
-/// <summary>Reads and writes a list of objects from/to a file.</summary>
+/// <summary>Reads and writes a list of objects from/to a file asynchronously.</summary>
 public interface IFileService<T>
 {
     /// <summary>Loads all items from the file (creates the file if it does not exist).</summary>
-    List<T> GetListFromFile();
+    Task<List<T>> GetListFromFileAsync();
 
     /// <summary>Overwrites the file with the given items.</summary>
-    void SaveChanges(List<T> items);
+    Task SaveChangesAsync(List<T> items);
 }
