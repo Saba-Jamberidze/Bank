@@ -81,6 +81,13 @@ public class LoanService
     public List<Loan> GetLoansOf(Client client) =>
         GetAll().Where(loan => loan.ClientId == client.Id).ToList();
 
+    /// <summary>True while the client has a loan that is waiting for a decision or is still being repaid.</summary>
+    public bool HasOpenLoan(Client client) => GetLoansOf(client).Any(loan => loan.IsOpen);
+
+    /// <summary>True if an open loan pays out to (or is repaid from) the given card number.</summary>
+    public bool IsCardUsedByOpenLoan(string cardNumber) =>
+        loanRepository.GetAll().Any(loan => loan.IsOpen && loan.CardNumber == cardNumber);
+
     /// <summary>Approves a loan and pays the money to the chosen card.</summary>
     public void Approve(Loan loan)
     {

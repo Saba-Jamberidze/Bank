@@ -48,7 +48,8 @@ public class AdminMenu
     {
         BankStats s = adminService.GetBankStats();
 
-        Console.WriteLine("\n=== ბანკის სტატისტიკა ===");
+        Console.WriteLine();
+        ConsoleStyle.Header("ბანკის სტატისტიკა");
         Console.WriteLine($"კლიენტები: {s.Clients} (დაბლოკილი: {s.BlockedClients})");
         Console.WriteLine($"ბარათები: სადებეტო {s.DebitCards}, საკრედიტო {s.CreditCards}");
         Console.WriteLine($"ჯამური ბალანსი ბარათებზე: {s.TotalBalance:F2} GEL");
@@ -88,7 +89,14 @@ public class AdminMenu
         Client client = adminService.GetClients()[index];
 
         adminService.SetBlocked(client, !client.IsBlocked);
-        Console.WriteLine(client.IsBlocked ? "კლიენტი დაიბლოკა." : "კლიენტი განიბლოკა.");
+        if (client.IsBlocked)
+        {
+            ConsoleStyle.Info("კლიენტი დაიბლოკა.");
+        }
+        else
+        {
+            ConsoleStyle.Success("კლიენტი განიბლოკა.");
+        }
     }
 
     private void DecideLoans()
@@ -116,12 +124,12 @@ public class AdminMenu
         if (decision == 1)
         {
             loanService.Approve(loan);
-            Console.WriteLine("სესხი დადასტურდა და თანხა ბარათზე ჩაირიცხა.");
+            ConsoleStyle.Success("სესხი დადასტურდა და თანხა ბარათზე ჩაირიცხა.");
         }
         else
         {
             loanService.Reject(loan);
-            Console.WriteLine("სესხი უარყოფილია.");
+            ConsoleStyle.Error("სესხი უარყოფილია.");
         }
     }
 

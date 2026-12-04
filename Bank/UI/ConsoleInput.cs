@@ -50,7 +50,7 @@ public static class ConsoleInput
                 return amount;
             }
 
-            Console.WriteLine("შეიყვანე რიცხვი (მაგ. 50 ან 12.5).");
+            ConsoleStyle.Error("შეიყვანე რიცხვი (მაგ. 50 ან 12.5).");
         }
     }
 
@@ -70,7 +70,7 @@ public static class ConsoleInput
             }
             catch (ArgumentException ex)
             {
-                Console.WriteLine($"არასწორია: {ex.Message}");
+                ConsoleStyle.Error($"არასწორია: {ex.Message}");
             }
         }
     }
@@ -79,7 +79,7 @@ public static class ConsoleInput
     public static int ShowMenu(string title, string[] options, string exitLabel)
     {
         Console.Clear();
-        Console.WriteLine($"--- {title} ---");
+        ConsoleStyle.Header(title);
 
         // მენიუს პუნქტები მასივიდან გამოგვაქვს ციკლით
         for (int i = 0; i < options.Length; i++)
@@ -87,6 +87,7 @@ public static class ConsoleInput
             Console.WriteLine($"{i + 1}. {options[i]}");
         }
 
+        ConsoleStyle.Separator();
         Console.WriteLine($"0. {exitLabel} (ან Enter)");
 
         while (true)
@@ -123,7 +124,7 @@ public static class ConsoleInput
         }
         catch (ArgumentException ex)
         {
-            Console.WriteLine($"არასწორი მონაცემი: {ex.Message}");
+            ConsoleStyle.Error($"არასწორი მონაცემი: {ex.Message}");
         }
 
         Pause();
@@ -137,7 +138,7 @@ public static class ConsoleInput
     {
         if (items.Count == 0)
         {
-            Console.WriteLine("სია ცარიელია.");
+            ConsoleStyle.Info("სია ცარიელია.");
             Pause();
             throw new BackException();
         }

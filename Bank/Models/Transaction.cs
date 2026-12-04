@@ -4,7 +4,6 @@ using Bank.Contracts;
 namespace Bank.Models;
 
 /// <summary>Kinds of operations that are stored in the transaction history.</summary>
-/// <summary>Kinds of operations that are stored in the transaction history.</summary>
 public enum TransactionType
 {
     Deposit,

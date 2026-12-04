@@ -47,7 +47,7 @@ public class MainMenu
         }
         catch (ArgumentException ex)
         {
-            Console.WriteLine($"არასწორი მონაცემი: {ex.Message}");
+            ConsoleStyle.Error($"არასწორი მონაცემი: {ex.Message}");
             ConsoleInput.Pause();
         }
     }
@@ -68,7 +68,7 @@ public class MainMenu
         Client? client = clientService.Login(username, password);
         if (client is null)
         {
-            Console.WriteLine("სახელი ან პაროლი არასწორია.");
+            ConsoleStyle.Error("სახელი ან პაროლი არასწორია.");
             ConsoleInput.Pause();
             return;
         }
@@ -120,7 +120,7 @@ public class MainMenu
         Client client = clientService.Register(name, lastName, personalNumber, phone, email, username, password);
 
         // რეგისტრაციის შემდეგ ავტომატურად შედის სისტემაში
-        Console.WriteLine("\nრეგისტრაცია წარმატებულია! ბარათი გახსენი მენიუდან.");
+        ConsoleStyle.Success("\nრეგისტრაცია წარმატებულია! ბარათი გახსენი მენიუდან.");
         ConsoleInput.Pause();
         new ClientMenu(clientService, loanService, client).Run();
     }

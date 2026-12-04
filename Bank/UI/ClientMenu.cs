@@ -67,7 +67,10 @@ public class ClientMenu
     {
         ClientStats s = clientService.GetClientStats(client);
 
-        Console.WriteLine($"\nჯამური ბალანსი ყველა ბარათზე: {client.TotalBalance:F2} GEL");
+        Console.WriteLine();
+        ConsoleStyle.Header("ჩემი სტატისტიკა");
+        Console.WriteLine($"ჯამური ბალანსი ყველა ბარათზე: {client.TotalBalance:F2} GEL");
+
         Console.WriteLine($"ტრანზაქციები: {s.TransactionCount}");
         Console.WriteLine($"შემოსავალი: +{s.Income:F2} | ხარჯი: -{s.Expense:F2}");
         Console.WriteLine($"საშუალო ხარჯი: {s.AverageExpense:F2} | უდიდესი ხარჯი: {s.LargestExpense:F2}");
@@ -140,7 +143,7 @@ public class ClientMenu
             () => ConsoleInput.ReadAmount("შესატანი თანხა"),
             value => clientService.Deposit(card, value));
 
-        Console.WriteLine($"თანხა შეტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
+        ConsoleStyle.Success($"თანხა შეტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
     }
 
     private void Withdraw()
@@ -151,17 +154,23 @@ public class ClientMenu
         decimal amount = ConsoleInput.ReadAmount("გამოსატანი თანხა");
         if (clientService.Withdraw(card, amount))
         {
-            Console.WriteLine($"თანხა გამოტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
+            ConsoleStyle.Success($"თანხა გამოტანილია. ახალი ბალანსი: {card.Balance:F2} GEL");
         }
         else
         {
-            Console.WriteLine("გამოტანა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
+            ConsoleStyle.Error("გამოტანა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
         }
     }
 
     private void CloseCard()
     {
         Card card = ChooseCard("რომელი ბარათი დავხუროთ:");
+
+        if (loanService.IsCardUsedByOpenLoan(card.Number))
+        {
+            throw new ArgumentException("ამ ბარათზე გაქვს განხილვაში მყოფი ან გადასახდელი სესხი.");
+        }
+
         clientService.CloseCard(client, card);
         Console.WriteLine("ბარათი დაიხურა.");
     }
@@ -170,6 +179,12 @@ public class ClientMenu
 
     private void DeleteClient()
     {
+        // წაშლით სესხის დავალიანება არ უნდა გაქრეს
+        if (loanService.HasOpenLoan(client))
+        {
+            throw new ArgumentException("მომხმარებლის წაშლამდე სესხი უნდა დაიფაროს ან დასრულდეს განხილვა.");
+        }
+
         Console.WriteLine("ყურადღება: მომხმარებელი და ყველა ბარათი სამუდამოდ წაიშლება.");
         string answer = ConsoleInput.ReadText("დასადასტურებლად დაწერე: დიახ");
 
@@ -208,11 +223,11 @@ public class ClientMenu
 
         if (clientService.Transfer(client, from, toNumber, amount, out _))
         {
-            Console.WriteLine($"გადარიცხვა შესრულდა. ახალი ბალანსი: {from.Balance:F2} GEL");
+            ConsoleStyle.Success($"გადარიცხვა შესრულდა. ახალი ბალანსი: {from.Balance:F2} GEL");
         }
         else
         {
-            Console.WriteLine("გადარიცხვა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
+            ConsoleStyle.Error("გადარიცხვა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
         }
     }
 
@@ -229,8 +244,9 @@ public class ClientMenu
         foreach (Transaction t in items)
         {
             string sign = t.IsIncome ? "+" : "-";
-            Console.WriteLine($"{t.Date:yyyy-MM-dd HH:mm} | **** {t.CardNumber[^4..]} | " +
-                              $"{TypeLabel(t.Type)} | {sign}{t.Amount:F2} | {t.Description}");
+            ConsoleStyle.Line($"{t.Date:yyyy-MM-dd HH:mm} | **** {t.CardNumber[^4..]} | " +
+                  $"{TypeLabel(t.Type)} | {sign}{t.Amount:F2} | {t.Description}",
+                  t.IsIncome ? ConsoleColor.Green : ConsoleColor.Red);
         }
     }
 
@@ -294,13 +310,13 @@ public class ClientMenu
         Card card = ChooseCard("რომელი ბარათიდან გადაიხადო:");
         if (loanService.PayInstallment(loan, card))
         {
-            Console.WriteLine(loan.Status == LoanStatus.Paid
-                ? "სესხი სრულად დაიფარა!"
-                : $"გადახდა შესრულდა. დარჩა: {loan.RemainingToPay:F2} GEL");
+            ConsoleStyle.Success(loan.Status == LoanStatus.Paid
+            ? "სესხი სრულად დაიფარა!"
+            : $"გადახდა შესრულდა. დარჩა: {loan.RemainingToPay:F2} GEL");
         }
         else
         {
-            Console.WriteLine("გადახდა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
+            ConsoleStyle.Error("გადახდა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
         }
     }
 }

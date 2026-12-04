@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "e6fe5535-29e0-44e5-98c5-a0318bdc60c0",
+    "ClientId": "0172e0a0-3a7f-4f3a-b7d8-e0140a805c79",
+    "CardNumber": "4731998673688509",
+    "Principal": 200,
+    "AnnualRatePercent": 12,
+    "Months": 12,
+    "MonthlyPayment": 17.77,
+    "RequestedAt": "2026-12-04T10:58:56.9819715+04:00",
+    "Status": "Pending",
+    "PaidInstallments": 0
+  }
+]
