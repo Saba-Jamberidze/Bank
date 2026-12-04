@@ -5,14 +5,16 @@ using Bank.Models;
 
 namespace Bank.Services;
 
-/// <summary>Business logic of the bank: clients, cards, deposits and withdrawals.</summary>
+/// <summary>Business logic of the bank: clients, cards, deposits, withdrawals, transfers, history.</summary>
 public class ClientService
 {
     private readonly IRepository<Client> repository;
+    private readonly IRepository<Transaction> transactionRepository;
 
-    public ClientService(IRepository<Client> repository)
+    public ClientService(IRepository<Client> repository, IRepository<Transaction> transactionRepository)
     {
         this.repository = repository;
+        this.transactionRepository = transactionRepository;
     }
 
     /// <summary>Hashes a password with SHA256 so plain passwords are never stored.</summary>
@@ -90,28 +92,105 @@ public class ClientService
             // 15 შემთხვევითი ციფრი; ვიმეორებთ, სანამ უნიკალური ნომერი არ მოვიდა
             number = prefix + string.Concat(Enumerable.Range(0, 15).Select(_ => Random.Shared.Next(0, 10)));
         }
-        while (repository.GetAll().Any(c => c.Cards.Any(card => card.Number == number)));
+        while (FindCard(number) is not null);
 
         return number;
     }
 
-    /// <summary>Deposits money on a card and saves the file.</summary>
+    /// <summary>Finds a card (and its owner) by the 16-digit number, or returns null.</summary>
+    public (Client Owner, Card Card)? FindCard(string number)
+    {
+        foreach (Client client in repository.GetAll())
+        {
+            Card? card = client.Cards.FirstOrDefault(c => c.Number == number);
+            if (card is not null)
+            {
+                return (client, card);
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>Deposits money on a card, saves the file and records the transaction.</summary>
     public void Deposit(Card card, decimal amount)
     {
         card.Deposit(amount);
         repository.SaveChanges();
+        transactionRepository.Add(new Transaction(TransactionType.Deposit, card.Number, amount, "შეტანა"));
     }
 
-    /// <summary>Withdraws money from a card (if the rules allow) and saves. Returns false if not allowed.</summary>
+    /// <summary>Withdraws money (if the rules allow), saves and records. Returns false if not allowed.</summary>
     public bool Withdraw(Card card, decimal amount)
     {
         bool success = card.Withdraw(amount);
         if (success)
         {
             repository.SaveChanges();
+            transactionRepository.Add(new Transaction(TransactionType.Withdrawal, card.Number, amount, "გამოტანა"));
         }
 
         return success;
+    }
+
+    /// <summary>
+    /// Checks that the target card number is valid for a transfer from the given card.
+    /// Throws <see cref="ArgumentException"/> with the reason otherwise.
+    /// </summary>
+    public void ValidateTransferTarget(Card from, string toNumber)
+    {
+        if (toNumber.Length != 16 || !toNumber.All(char.IsDigit))
+        {
+            throw new ArgumentException("ბარათის ნომერი უნდა იყოს 16 ციფრი.");
+        }
+
+        if (toNumber == from.Number)
+        {
+            throw new ArgumentException("იგივე ბარათზე გადარიცხვა შეუძლებელია.");
+        }
+
+        if (FindCard(toNumber) is null)
+        {
+            throw new ArgumentException("ასეთი ბარათი ვერ მოიძებნა.");
+        }
+    }
+
+    /// <summary>
+    /// Transfers money between two cards (possibly of different clients).
+    /// Returns false when the sender's card rules do not allow the withdrawal.
+    /// </summary>
+    public bool Transfer(Client sender, Card from, string toNumber, decimal amount, out string receiverName)
+    {
+        receiverName = string.Empty;
+        ValidateTransferTarget(from, toNumber);
+
+        (Client Owner, Card Card) target = FindCard(toNumber)!.Value;
+        receiverName = target.Owner.FullName;
+
+        // ჯერ ვიღებთ გამგზავნის ბარათიდან; თუ წესები არ უშვებს, არაფერი იცვლება
+        if (!from.Withdraw(amount))
+        {
+            return false;
+        }
+
+        target.Card.Deposit(amount);
+        repository.SaveChanges();
+
+        // ორივე ბარათის ისტორიაში ვწერთ
+        transactionRepository.Add(new Transaction(TransactionType.TransferOut, from.Number, amount, $"→ {receiverName}"));
+        transactionRepository.Add(new Transaction(TransactionType.TransferIn, toNumber, amount, $"← {sender.FullName}"));
+        return true;
+    }
+
+    /// <summary>All transactions of all cards of the client, newest first.</summary>
+    public List<Transaction> GetTransactions(Client client)
+    {
+        HashSet<string> numbers = client.Cards.Select(c => c.Number).ToHashSet();
+
+        return transactionRepository.GetAll()
+            .Where(t => numbers.Contains(t.CardNumber))
+            .OrderByDescending(t => t.Date)
+            .ToList();
     }
 
     /// <summary>Closes a card; allowed only when its balance is exactly zero.</summary>

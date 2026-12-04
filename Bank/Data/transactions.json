@@ -1,0 +1,26 @@
+[
+  {
+    "Id": "212ed402-b6e2-4ffb-b11c-61dee3aa260a",
+    "Date": "2026-12-04T06:39:55.7986616+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5460563266626989",
+    "Amount": 200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "dc652ee8-d7b5-4153-afe6-120668ad33e4",
+    "Date": "2026-12-04T06:43:56.7896358+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "5460563266626989",
+    "Amount": 300,
+    "Description": "→ საბა ჯამბერიძე"
+  },
+  {
+    "Id": "c45f6d51-fd42-460a-8c23-05a075942c2a",
+    "Date": "2026-12-04T06:43:56.7960169+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "5545670703456025",
+    "Amount": 300,
+    "Description": "← saba jamberidze"
+  }
+]

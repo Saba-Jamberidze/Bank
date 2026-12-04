@@ -12,6 +12,8 @@ public class ClientMenu
         "ახალი ბარათის გახსნა",
         "თანხის შეტანა ბარათზე",
         "თანხის გამოტანა ბარათიდან",
+        "გადარიცხვა სხვა ბარათზე",
+        "ტრანზაქციების ისტორია",
         "ბარათის დახურვა",
         "ჩემი პროფილი",
         "მომხმარებლის წაშლა"
@@ -43,9 +45,11 @@ public class ClientMenu
                 case 2: ConsoleInput.Execute(OpenCard); break;
                 case 3: ConsoleInput.Execute(Deposit); break;
                 case 4: ConsoleInput.Execute(Withdraw); break;
-                case 5: ConsoleInput.Execute(CloseCard); break;
-                case 6: ConsoleInput.Execute(ShowProfile); break;
-                case 7: ConsoleInput.Execute(DeleteClient); break;
+                case 5: ConsoleInput.Execute(Transfer); break;
+                case 6: ConsoleInput.Execute(ShowHistory); break;
+                case 7: ConsoleInput.Execute(CloseCard); break;
+                case 8: ConsoleInput.Execute(ShowProfile); break;
+                case 9: ConsoleInput.Execute(DeleteClient); break;
                 case 0: return;
             }
         }
@@ -152,4 +156,64 @@ public class ClientMenu
             Console.WriteLine("წაშლა გაუქმდა.");
         }
     }
+
+    private void Transfer()
+    {
+        Card from = ChooseCard("საიდან გადარიცხო:");
+        Console.WriteLine($"წესები: {from.RulesInfo}");
+
+        // ნომერს ვამოწმებთ მაშინვე: ფორმატი, არსებობა, იგივე ბარათი
+        string toNumber = ConsoleInput.ReadValid(
+            () => ConsoleInput.ReadText("მიმღების ბარათის ნომერი (16 ციფრი)").Replace(" ", ""),
+            value => clientService.ValidateTransferTarget(from, value));
+
+        Client receiver = clientService.FindCard(toNumber)!.Value.Owner;
+        Console.WriteLine($"მიმღები: {receiver.FullName}");
+
+        decimal amount = ConsoleInput.ReadAmount("გადასარიცხი თანხა");
+
+        string answer = ConsoleInput.ReadText("დასადასტურებლად დაწერე: დიახ");
+        if (!answer.Equals("დიახ", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine("გადარიცხვა გაუქმდა.");
+            return;
+        }
+
+        if (clientService.Transfer(client, from, toNumber, amount, out _))
+        {
+            Console.WriteLine($"გადარიცხვა შესრულდა. ახალი ბალანსი: {from.Balance:F2} GEL");
+        }
+        else
+        {
+            Console.WriteLine("გადარიცხვა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
+        }
+    }
+
+    private void ShowHistory()
+    {
+        List<Transaction> items = clientService.GetTransactions(client);
+        if (items.Count == 0)
+        {
+            Console.WriteLine("ტრანზაქციები ჯერ არ არის.");
+            return;
+        }
+
+        Console.WriteLine();
+        foreach (Transaction t in items)
+        {
+            string sign = t.IsIncome ? "+" : "-";
+            Console.WriteLine($"{t.Date:yyyy-MM-dd HH:mm} | **** {t.CardNumber[^4..]} | " +
+                              $"{TypeLabel(t.Type)} | {sign}{t.Amount:F2} | {t.Description}");
+        }
+    }
+
+    /// <summary>Georgian label of a transaction type.</summary>
+    private static string TypeLabel(TransactionType type) => type switch
+    {
+        TransactionType.Deposit => "შეტანა",
+        TransactionType.Withdrawal => "გამოტანა",
+        TransactionType.TransferOut => "გადარიცხვა (გასული)",
+        TransactionType.TransferIn => "გადარიცხვა (შემოსული)",
+        _ => "?"
+    };
 }

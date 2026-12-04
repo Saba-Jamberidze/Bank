@@ -11,7 +11,8 @@ Console.InputEncoding = System.Text.Encoding.UTF8;
 
 // ობიექტების აწყობა: ფაილი -> რეპოზიტორია -> სერვისი -> მენიუ
 var repository = new Repository<Client>(new JsonFileService<Client>("clients.json"));
-var clientService = new ClientService(repository);
+var transactionRepository = new Repository<Transaction>(new JsonFileService<Transaction>("transactions.json"));
+var clientService = new ClientService(repository, transactionRepository);
 
 try
 {
