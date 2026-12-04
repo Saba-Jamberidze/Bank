@@ -60,12 +60,19 @@ public class ClientService
         return client;
     }
 
-    /// <summary>Returns the client if the credentials are correct, otherwise null.</summary>
+    /// <summary>Returns the client if the credentials are correct, otherwise null. Blocked clients are refused.</summary>
     public Client? Login(string username, string password)
     {
         string hash = Hash(password);
-        return repository.GetAll().FirstOrDefault(c =>
+        Client? client = repository.GetAll().FirstOrDefault(c =>
             string.Equals(c.Username, username, StringComparison.OrdinalIgnoreCase) && c.PasswordHash == hash);
+
+        if (client is not null && client.IsBlocked)
+        {
+            throw new ArgumentException("თქვენი ანგარიში დაბლოკილია. მიმართეთ ბანკს.");
+        }
+
+        return client;
     }
 
     /// <summary>Opens a new card with a unique number for the client.</summary>
@@ -131,6 +138,30 @@ public class ClientService
         }
 
         return success;
+    }
+
+    /// <summary>Adds money to a card as a system operation (e.g. loan payout) and records it.</summary>
+    public void CreditMoney(Card card, decimal amount, TransactionType type, string description)
+    {
+        card.Deposit(amount);
+        repository.SaveChanges();
+        transactionRepository.Add(new Transaction(type, card.Number, amount, description));
+    }
+
+    /// <summary>
+    /// Takes money from a card as a system operation (e.g. loan repayment) and records it.
+    /// Returns false if the card rules do not allow it.
+    /// </summary>
+    public bool DebitMoney(Card card, decimal amount, TransactionType type, string description)
+    {
+        if (!card.Withdraw(amount))
+        {
+            return false;
+        }
+
+        repository.SaveChanges();
+        transactionRepository.Add(new Transaction(type, card.Number, amount, description));
+        return true;
     }
 
     /// <summary>

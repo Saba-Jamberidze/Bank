@@ -7,13 +7,15 @@ namespace Bank.UI;
 public class ClientMenu
 {
     private static readonly string[] Options =
-    {
+{
         "ჩემი ბარათები",
         "ახალი ბარათის გახსნა",
         "თანხის შეტანა ბარათზე",
         "თანხის გამოტანა ბარათიდან",
         "გადარიცხვა სხვა ბარათზე",
         "ტრანზაქციების ისტორია",
+        "სესხის მოთხოვნა",
+        "ჩემი სესხები და გადახდა",
         "ბარათის დახურვა",
         "ჩემი პროფილი",
         "მომხმარებლის წაშლა"
@@ -22,14 +24,16 @@ public class ClientMenu
     private static readonly string[] CardTypes = { "სადებეტო (Debit)", "საკრედიტო (Credit)" };
 
     private readonly ClientService clientService;
+    private readonly LoanService loanService;
     private readonly Client client;
 
     // მომხმარებლის წაშლის შემდეგ მენიუდან გამოსასვლელად
     private bool deleted;
 
-    public ClientMenu(ClientService clientService, Client client)
+    public ClientMenu(ClientService clientService, LoanService loanService, Client client)
     {
         this.clientService = clientService;
+        this.loanService = loanService;
         this.client = client;
     }
 
@@ -47,9 +51,11 @@ public class ClientMenu
                 case 4: ConsoleInput.Execute(Withdraw); break;
                 case 5: ConsoleInput.Execute(Transfer); break;
                 case 6: ConsoleInput.Execute(ShowHistory); break;
-                case 7: ConsoleInput.Execute(CloseCard); break;
-                case 8: ConsoleInput.Execute(ShowProfile); break;
-                case 9: ConsoleInput.Execute(DeleteClient); break;
+                case 7: ConsoleInput.Execute(RequestLoan); break;
+                case 8: ConsoleInput.Execute(ShowLoans); break;
+                case 9: ConsoleInput.Execute(CloseCard); break;
+                case 10: ConsoleInput.Execute(ShowProfile); break;
+                case 11: ConsoleInput.Execute(DeleteClient); break;
                 case 0: return;
             }
         }
@@ -208,12 +214,72 @@ public class ClientMenu
     }
 
     /// <summary>Georgian label of a transaction type.</summary>
+    /// <summary>Georgian label of a transaction type.</summary>
     private static string TypeLabel(TransactionType type) => type switch
     {
         TransactionType.Deposit => "შეტანა",
         TransactionType.Withdrawal => "გამოტანა",
         TransactionType.TransferOut => "გადარიცხვა (გასული)",
         TransactionType.TransferIn => "გადარიცხვა (შემოსული)",
+        TransactionType.LoanPayout => "სესხის ჩარიცხვა",
+        TransactionType.LoanRepayment => "სესხის გადახდა",
         _ => "?"
     };
+
+    private void RequestLoan()
+    {
+        Card card = ChooseCard("რომელ ბარათზე ჩაირიცხოს სესხი:");
+        Console.WriteLine($"პირობები: თანხა {LoanService.MinAmount:F0}-{LoanService.MaxAmount:F0} GEL, " +
+                          $"ვადა {LoanService.MinMonths}-{LoanService.MaxMonths} თვე, " +
+                          $"წლიური პროცენტი {LoanService.AnnualRatePercent}%.");
+
+        decimal amount = ConsoleInput.ReadValid(
+            () => ConsoleInput.ReadAmount("სესხის თანხა"),
+            LoanService.ValidateAmount);
+
+        int months = ConsoleInput.ReadValid(
+            () => int.TryParse(ConsoleInput.ReadText("ვადა თვეებში"), out int n) ? n : 0,
+            LoanService.ValidateMonths);
+
+        decimal monthly = LoanService.CalculateMonthlyPayment(amount, months);
+        Console.WriteLine($"\nთვიური გადასახადი: {monthly:F2} GEL; ჯამში დასაბრუნებელი: {monthly * months:F2} GEL");
+
+        string answer = ConsoleInput.ReadText("დასადასტურებლად დაწერე: დიახ");
+        if (!answer.Equals("დიახ", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine("მოთხოვნა გაუქმდა.");
+            return;
+        }
+
+        loanService.RequestLoan(client, card, amount, months);
+        Console.WriteLine("მოთხოვნა გაიგზავნა და ადმინის დადასტურებას ელოდება.");
+    }
+
+    private void ShowLoans()
+    {
+        List<Loan> loans = loanService.GetLoansOf(client);
+        int index = ConsoleInput.ChooseIndex("ჩემი სესხები:", loans, Display.LoanLabel);
+        Loan loan = loans[index];
+
+        if (loan.Status != LoanStatus.Approved)
+        {
+            Console.WriteLine($"\nსტატუსი: {Display.StatusLabel(loan.Status)}.");
+            return;
+        }
+
+        Console.WriteLine($"\nდარჩენილი გადასახდელი: {loan.RemainingToPay:F2} GEL");
+        Console.WriteLine($"მომდევნო თვიური გადასახადი: {loan.MonthlyPayment:F2} GEL");
+
+        Card card = ChooseCard("რომელი ბარათიდან გადაიხადო:");
+        if (loanService.PayInstallment(loan, card))
+        {
+            Console.WriteLine(loan.Status == LoanStatus.Paid
+                ? "სესხი სრულად დაიფარა!"
+                : $"გადახდა შესრულდა. დარჩა: {loan.RemainingToPay:F2} GEL");
+        }
+        else
+        {
+            Console.WriteLine("გადახდა ვერ მოხერხდა (არასაკმარისი ბალანსი ან ლიმიტი).");
+        }
+    }
 }

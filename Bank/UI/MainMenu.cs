@@ -3,16 +3,20 @@ using Bank.Services;
 
 namespace Bank.UI;
 
-/// <summary>Main menu: login and registration (the new client is logged in automatically).</summary>
+/// <summary>Main menu: login (admin or client) and registration (the new client is logged in automatically).</summary>
 public class MainMenu
 {
     private static readonly string[] Options = { "შესვლა", "რეგისტრაცია" };
 
     private readonly ClientService clientService;
+    private readonly LoanService loanService;
+    private readonly AdminService adminService;
 
-    public MainMenu(ClientService clientService)
+    public MainMenu(ClientService clientService, LoanService loanService, AdminService adminService)
     {
         this.clientService = clientService;
+        this.loanService = loanService;
+        this.adminService = adminService;
     }
 
     /// <summary>Main loop until the user exits the program.</summary>
@@ -54,6 +58,13 @@ public class MainMenu
         string username = ConsoleInput.ReadText("მომხმარებლის სახელი");
         string password = ConsoleInput.ReadText("პაროლი");
 
+        // ჯერ ვამოწმებთ, ხომ არ არის ადმინი
+        if (adminService.Login(username, password) is not null)
+        {
+            new AdminMenu(adminService, loanService).Run();
+            return;
+        }
+
         Client? client = clientService.Login(username, password);
         if (client is null)
         {
@@ -62,7 +73,7 @@ public class MainMenu
             return;
         }
 
-        new ClientMenu(clientService, client).Run();
+        new ClientMenu(clientService, loanService, client).Run();
     }
 
     private void Register()
@@ -111,6 +122,6 @@ public class MainMenu
         // რეგისტრაციის შემდეგ ავტომატურად შედის სისტემაში
         Console.WriteLine("\nრეგისტრაცია წარმატებულია! ბარათი გახსენი მენიუდან.");
         ConsoleInput.Pause();
-        new ClientMenu(clientService, client).Run();
+        new ClientMenu(clientService, loanService, client).Run();
     }
 }

@@ -21,6 +21,10 @@ public class Client : IEntity
     [JsonInclude]
     public List<Card> Cards { get; private set; } = new();
 
+    /// <summary>True when the admin has blocked this client; a blocked client cannot log in.</summary>
+    [JsonInclude]
+    public bool IsBlocked { get; private set; }
+
     [JsonIgnore]
     public string FullName => $"{Name} {LastName}";
 
@@ -109,6 +113,11 @@ public class Client : IEntity
             throw new ArgumentException("მომხმარებლის სახელი უნდა იყოს 3-20 სიმბოლო.");
         }
 
+        if (string.Equals(value, Admin.DefaultUsername, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException("ეს მომხმარებლის სახელი დაცულია.");
+        }
+
         if (!value.All(c => char.IsLetterOrDigit(c) || c == '_'))
         {
             throw new ArgumentException("სახელში დაიშვება მხოლოდ ასოები, ციფრები და _.");
@@ -129,4 +138,7 @@ public class Client : IEntity
         $"ელფოსტა: {Email}\n" +
         $"მომხმარებელი: {Username}\n" +
         $"ბარათების რაოდენობა: {Cards.Count}";
+
+    /// <summary>Blocks or unblocks the client.</summary>
+    public void SetBlocked(bool blocked) => IsBlocked = blocked;
 }

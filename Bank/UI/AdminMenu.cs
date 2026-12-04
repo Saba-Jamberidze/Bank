@@ -1,0 +1,143 @@
+﻿using Bank.Models;
+using Bank.Services;
+
+namespace Bank.UI;
+
+/// <summary>Admin menu: clients, blocking, loan decisions, loans overview, latest transactions.</summary>
+public class AdminMenu
+{
+    private static readonly string[] Options =
+    {
+        "კლიენტების სია",
+        "კლიენტის დაბლოკვა / განბლოკვა",
+        "სესხის მოთხოვნები (დადასტურება / უარყოფა)",
+        "ყველა სესხი",
+        "ბოლო ტრანზაქციები"
+    };
+
+    private readonly AdminService adminService;
+    private readonly LoanService loanService;
+
+    public AdminMenu(AdminService adminService, LoanService loanService)
+    {
+        this.adminService = adminService;
+        this.loanService = loanService;
+    }
+
+    /// <summary>Menu loop until the admin logs out.</summary>
+    public void Run()
+    {
+        while (true)
+        {
+            int choice = ConsoleInput.ShowMenu("ადმინისტრატორის მენიუ", Options, "გასვლა (logout)");
+            switch (choice)
+            {
+                case 1: ConsoleInput.Execute(ShowClients); break;
+                case 2: ConsoleInput.Execute(ToggleBlock); break;
+                case 3: ConsoleInput.Execute(DecideLoans); break;
+                case 4: ConsoleInput.Execute(ShowAllLoans); break;
+                case 5: ConsoleInput.Execute(ShowTransactions); break;
+                case 0: return;
+            }
+        }
+    }
+
+    /// <summary>One-line description of a client for the admin.</summary>
+    private static string ClientLabel(Client client) =>
+        $"{client.FullName} | @{client.Username} | ბარათები: {client.Cards.Count} | " +
+        $"ბალანსი: {client.TotalBalance:F2} | {(client.IsBlocked ? "დაბლოკილია" : "აქტიური")}";
+
+    private string ClientName(Loan loan) =>
+        adminService.GetClient(loan.ClientId)?.FullName ?? "?";
+
+    private void ShowClients()
+    {
+        if (adminService.GetClients().Count == 0)
+        {
+            Console.WriteLine("კლიენტები ჯერ არ არის.");
+            return;
+        }
+
+        Console.WriteLine();
+        foreach (Client client in adminService.GetClients())
+        {
+            Console.WriteLine(ClientLabel(client));
+        }
+    }
+
+    private void ToggleBlock()
+    {
+        int index = ConsoleInput.ChooseIndex("აირჩიე კლიენტი:", adminService.GetClients(), ClientLabel);
+        Client client = adminService.GetClients()[index];
+
+        adminService.SetBlocked(client, !client.IsBlocked);
+        Console.WriteLine(client.IsBlocked ? "კლიენტი დაიბლოკა." : "კლიენტი განიბლოკა.");
+    }
+
+    private void DecideLoans()
+    {
+        List<Loan> pending = loanService.GetPending();
+        int index = ConsoleInput.ChooseIndex("განსახილველი სესხები:", pending,
+            loan => $"{ClientName(loan)} | {Display.LoanLabel(loan)}");
+        Loan loan = pending[index];
+
+        Console.WriteLine($"\nკლიენტი: {ClientName(loan)}");
+        Console.WriteLine($"თანხა: {loan.Principal:F2} GEL, ვადა: {loan.Months} თვე, პროცენტი: {loan.AnnualRatePercent}%");
+        Console.WriteLine($"თვიური გადასახადი: {loan.MonthlyPayment:F2}, ჯამში დასაბრუნებელი: {loan.TotalToPay:F2}");
+        Console.WriteLine("1. დადასტურება\n2. უარყოფა");
+
+        int decision = ConsoleInput.ReadValid(
+            () => int.TryParse(ConsoleInput.ReadText("არჩევანი (1 ან 2)"), out int n) ? n : 0,
+            n =>
+            {
+                if (n != 1 && n != 2)
+                {
+                    throw new ArgumentException("აირჩიე 1 ან 2.");
+                }
+            });
+
+        if (decision == 1)
+        {
+            loanService.Approve(loan);
+            Console.WriteLine("სესხი დადასტურდა და თანხა ბარათზე ჩაირიცხა.");
+        }
+        else
+        {
+            loanService.Reject(loan);
+            Console.WriteLine("სესხი უარყოფილია.");
+        }
+    }
+
+    private void ShowAllLoans()
+    {
+        List<Loan> loans = loanService.GetAll();
+        if (loans.Count == 0)
+        {
+            Console.WriteLine("სესხები ჯერ არ არის.");
+            return;
+        }
+
+        Console.WriteLine();
+        foreach (Loan loan in loans)
+        {
+            Console.WriteLine($"{ClientName(loan)} | {Display.LoanLabel(loan)}");
+        }
+    }
+
+    private void ShowTransactions()
+    {
+        List<Transaction> items = adminService.GetRecentTransactions(30);
+        if (items.Count == 0)
+        {
+            Console.WriteLine("ტრანზაქციები ჯერ არ არის.");
+            return;
+        }
+
+        Console.WriteLine("\nბოლო 30 ტრანზაქცია:");
+        foreach (Transaction t in items)
+        {
+            string sign = t.IsIncome ? "+" : "-";
+            Console.WriteLine($"{t.Date:yyyy-MM-dd HH:mm} | **** {t.CardNumber[^4..]} | {sign}{t.Amount:F2} | {t.Description}");
+        }
+    }
+}

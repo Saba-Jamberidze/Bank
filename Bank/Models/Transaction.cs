@@ -4,12 +4,15 @@ using Bank.Contracts;
 namespace Bank.Models;
 
 /// <summary>Kinds of operations that are stored in the transaction history.</summary>
+/// <summary>Kinds of operations that are stored in the transaction history.</summary>
 public enum TransactionType
 {
     Deposit,
     Withdrawal,
     TransferOut,
-    TransferIn
+    TransferIn,
+    LoanPayout,
+    LoanRepayment
 }
 
 /// <summary>One recorded operation on a card (deposit, withdrawal or transfer).</summary>
@@ -24,7 +27,7 @@ public class Transaction : IEntity
 
     /// <summary>True when the money came to the card (deposit or incoming transfer).</summary>
     [JsonIgnore]
-    public bool IsIncome => Type is TransactionType.Deposit or TransactionType.TransferIn;
+    public bool IsIncome => Type is TransactionType.Deposit or TransactionType.TransferIn or TransactionType.LoanPayout;
 
     /// <summary>Creates a new transaction stamped with the current time.</summary>
     public Transaction(TransactionType type, string cardNumber, decimal amount, string description)

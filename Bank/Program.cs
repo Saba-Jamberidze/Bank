@@ -12,11 +12,15 @@ Console.InputEncoding = System.Text.Encoding.UTF8;
 // ობიექტების აწყობა: ფაილი -> რეპოზიტორია -> სერვისი -> მენიუ
 var repository = new Repository<Client>(new JsonFileService<Client>("clients.json"));
 var transactionRepository = new Repository<Transaction>(new JsonFileService<Transaction>("transactions.json"));
+var loanRepository = new Repository<Loan>(new JsonFileService<Loan>("loans.json"));
+
 var clientService = new ClientService(repository, transactionRepository);
+var loanService = new LoanService(loanRepository, clientService);
+var adminService = new AdminService(repository, transactionRepository);
 
 try
 {
-    new MainMenu(clientService).Run();
+    new MainMenu(clientService, loanService, adminService).Run();
 }
 catch (Exception ex)
 {
