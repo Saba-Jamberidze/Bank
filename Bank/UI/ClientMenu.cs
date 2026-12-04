@@ -7,13 +7,14 @@ namespace Bank.UI;
 public class ClientMenu
 {
     private static readonly string[] Options =
-{
+    {
         "ჩემი ბარათები",
         "ახალი ბარათის გახსნა",
         "თანხის შეტანა ბარათზე",
         "თანხის გამოტანა ბარათიდან",
         "გადარიცხვა სხვა ბარათზე",
         "ტრანზაქციების ისტორია",
+        "ჩემი სტატისტიკა",
         "სესხის მოთხოვნა",
         "ჩემი სესხები და გადახდა",
         "ბარათის დახურვა",
@@ -51,13 +52,33 @@ public class ClientMenu
                 case 4: ConsoleInput.Execute(Withdraw); break;
                 case 5: ConsoleInput.Execute(Transfer); break;
                 case 6: ConsoleInput.Execute(ShowHistory); break;
-                case 7: ConsoleInput.Execute(RequestLoan); break;
-                case 8: ConsoleInput.Execute(ShowLoans); break;
-                case 9: ConsoleInput.Execute(CloseCard); break;
-                case 10: ConsoleInput.Execute(ShowProfile); break;
-                case 11: ConsoleInput.Execute(DeleteClient); break;
+                case 7: ConsoleInput.Execute(ShowStatistics); break;
+                case 8: ConsoleInput.Execute(RequestLoan); break;
+                case 9: ConsoleInput.Execute(ShowLoans); break;
+                case 10: ConsoleInput.Execute(CloseCard); break;
+                case 11: ConsoleInput.Execute(ShowProfile); break;
+                case 12: ConsoleInput.Execute(DeleteClient); break;
                 case 0: return;
             }
+        }
+    }
+
+    private void ShowStatistics()
+    {
+        ClientStats s = clientService.GetClientStats(client);
+
+        Console.WriteLine($"\nჯამური ბალანსი ყველა ბარათზე: {client.TotalBalance:F2} GEL");
+        Console.WriteLine($"ტრანზაქციები: {s.TransactionCount}");
+        Console.WriteLine($"შემოსავალი: +{s.Income:F2} | ხარჯი: -{s.Expense:F2}");
+        Console.WriteLine($"საშუალო ხარჯი: {s.AverageExpense:F2} | უდიდესი ხარჯი: {s.LargestExpense:F2}");
+
+        // მარტივი სვეტოვანი დიაგრამა ტექსტით: უდიდესი თვე = 20 სიმბოლო
+        Console.WriteLine("\nხარჯი ბოლო 6 თვეში:");
+        decimal max = s.Months.Max(m => m.Amount);
+        foreach (MonthlyExpense m in s.Months)
+        {
+            int bar = max > 0 ? (int)(m.Amount / max * 20) : 0;
+            Console.WriteLine($"{m.Month} | {new string('█', bar),-20} {m.Amount:F2}");
         }
     }
 

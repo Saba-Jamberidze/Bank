@@ -12,7 +12,8 @@ public class AdminMenu
         "კლიენტის დაბლოკვა / განბლოკვა",
         "სესხის მოთხოვნები (დადასტურება / უარყოფა)",
         "ყველა სესხი",
-        "ბოლო ტრანზაქციები"
+        "ბოლო ტრანზაქციები",
+        "სტატისტიკა"
     };
 
     private readonly AdminService adminService;
@@ -37,9 +38,25 @@ public class AdminMenu
                 case 3: ConsoleInput.Execute(DecideLoans); break;
                 case 4: ConsoleInput.Execute(ShowAllLoans); break;
                 case 5: ConsoleInput.Execute(ShowTransactions); break;
+                case 6: ConsoleInput.Execute(ShowStatistics); break;
                 case 0: return;
             }
         }
+    }
+
+    private void ShowStatistics()
+    {
+        BankStats s = adminService.GetBankStats();
+
+        Console.WriteLine("\n=== ბანკის სტატისტიკა ===");
+        Console.WriteLine($"კლიენტები: {s.Clients} (დაბლოკილი: {s.BlockedClients})");
+        Console.WriteLine($"ბარათები: სადებეტო {s.DebitCards}, საკრედიტო {s.CreditCards}");
+        Console.WriteLine($"ჯამური ბალანსი ბარათებზე: {s.TotalBalance:F2} GEL");
+        Console.WriteLine($"საკრედიტო ვალი ჯამში: {s.TotalDebt:F2} GEL");
+        Console.WriteLine($"სესხები: განხილვაში {s.PendingLoans}, აქტიური {s.ActiveLoans}");
+        Console.WriteLine($"გაცემული სესხები ჯამში: {s.IssuedLoans:F2} GEL");
+        Console.WriteLine($"სესხებზე დარჩენილი გადასახდელი: {s.LoansLeftToPay:F2} GEL");
+        Console.WriteLine($"ტრანზაქციები: {s.TransactionCount}, შეტანილი თანხა ჯამში: {s.TotalDeposited:F2} GEL");
     }
 
     /// <summary>One-line description of a client for the admin.</summary>

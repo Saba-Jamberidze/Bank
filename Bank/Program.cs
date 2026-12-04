@@ -16,7 +16,7 @@ var loanRepository = new Repository<Loan>(new JsonFileService<Loan>("loans.json"
 
 var clientService = new ClientService(repository, transactionRepository);
 var loanService = new LoanService(loanRepository, clientService);
-var adminService = new AdminService(repository, transactionRepository);
+var adminService = new AdminService(repository, transactionRepository, loanRepository);
 
 try
 {

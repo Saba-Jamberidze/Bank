@@ -224,6 +224,33 @@ public class ClientService
             .ToList();
     }
 
+    /// <summary>Personal statistics of the client: income, expense and expenses of the last 6 months.</summary>
+    public ClientStats GetClientStats(Client client)
+    {
+        List<Transaction> items = GetTransactions(client);
+        List<Transaction> expenses = items.Where(t => !t.IsIncome).ToList();
+
+        // ბოლო 6 თვის ხარჯი: ძველიდან ახალისკენ
+        var months = new List<MonthlyExpense>();
+        DateTime firstOfMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
+        for (int i = 5; i >= 0; i--)
+        {
+            DateTime month = firstOfMonth.AddMonths(-i);
+            decimal sum = expenses
+                .Where(t => t.Date.Year == month.Year && t.Date.Month == month.Month)
+                .Sum(t => t.Amount);
+            months.Add(new MonthlyExpense($"{month:yyyy-MM}", sum));
+        }
+
+        return new ClientStats(
+            items.Where(t => t.IsIncome).Sum(t => t.Amount),
+            expenses.Sum(t => t.Amount),
+            items.Count,
+            expenses.Count > 0 ? expenses.Max(t => t.Amount) : 0m,
+            expenses.Count > 0 ? expenses.Average(t => t.Amount) : 0m,
+            months);
+    }
+
     /// <summary>Closes a card; allowed only when its balance is exactly zero.</summary>
     public void CloseCard(Client client, Card card)
     {

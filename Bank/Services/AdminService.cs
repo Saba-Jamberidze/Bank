@@ -8,14 +8,18 @@ public class AdminService
 {
     private readonly IRepository<Client> clientRepository;
     private readonly IRepository<Transaction> transactionRepository;
+    private readonly IRepository<Loan> loanRepository;
 
     // ადმინის პაროლი კოდში განისაზღვრება და ჰეშად ინახება მეხსიერებაში
     private readonly string passwordHash = ClientService.Hash("admin123");
 
-    public AdminService(IRepository<Client> clientRepository, IRepository<Transaction> transactionRepository)
+    public AdminService(IRepository<Client> clientRepository,
+                        IRepository<Transaction> transactionRepository,
+                        IRepository<Loan> loanRepository)
     {
         this.clientRepository = clientRepository;
         this.transactionRepository = transactionRepository;
+        this.loanRepository = loanRepository;
     }
 
     /// <summary>Returns the admin if the credentials are correct, otherwise null.</summary>
@@ -44,4 +48,28 @@ public class AdminService
             .OrderByDescending(t => t.Date)
             .Take(count)
             .ToList();
+
+    /// <summary>Calculates the overall statistics of the bank.</summary>
+    public BankStats GetBankStats()
+    {
+        List<Card> cards = clientRepository.GetAll().SelectMany(c => c.Cards).ToList();
+        IReadOnlyList<Loan> loans = loanRepository.GetAll();
+
+        return new BankStats(
+            Clients: clientRepository.GetAll().Count,
+            BlockedClients: clientRepository.GetAll().Count(c => c.IsBlocked),
+            DebitCards: cards.OfType<DebitCard>().Count(),
+            CreditCards: cards.OfType<CreditCard>().Count(),
+            // ჯამურ ბალანსში მხოლოდ დადებით ბალანსებს ვითვლით, ვალს ცალკე
+            TotalBalance: cards.Where(c => c.Balance > 0).Sum(c => c.Balance),
+            TotalDebt: cards.OfType<CreditCard>().Sum(c => c.Debt),
+            PendingLoans: loans.Count(l => l.Status == LoanStatus.Pending),
+            ActiveLoans: loans.Count(l => l.Status == LoanStatus.Approved),
+            IssuedLoans: loans.Where(l => l.Status is LoanStatus.Approved or LoanStatus.Paid).Sum(l => l.Principal),
+            LoansLeftToPay: loans.Where(l => l.Status == LoanStatus.Approved).Sum(l => l.RemainingToPay),
+            TransactionCount: transactionRepository.GetAll().Count,
+            TotalDeposited: transactionRepository.GetAll()
+                .Where(t => t.Type == TransactionType.Deposit)
+                .Sum(t => t.Amount));
+    }
 }
