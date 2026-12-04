@@ -11,6 +11,7 @@ Console.InputEncoding = System.Text.Encoding.UTF8;
 
 // ობიექტების აწყობა: ფაილი -> რეპოზიტორია -> სერვისი -> მენიუ
 // სამ ფაილს ერთდროულად (პარალელურად) ვტვირთავთ: ჯერ სამივე Task იწყება, მერე Task.WhenAll-ით ველოდებით
+
 Task<Repository<Client>> clientsTask = Repository<Client>.CreateAsync(new JsonFileService<Client>("clients.json"));
 Task<Repository<Transaction>> transactionsTask = Repository<Transaction>.CreateAsync(new JsonFileService<Transaction>("transactions.json"));
 Task<Repository<Loan>> loansTask = Repository<Loan>.CreateAsync(new JsonFileService<Loan>("loans.json"));

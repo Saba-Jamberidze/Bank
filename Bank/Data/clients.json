@@ -1,79 +1,125 @@
 [
   {
-    "Id": "49a65ce8-fd01-46c3-b1fd-2bfa8c0261ff",
-    "Name": "საბა",
-    "LastName": "ჯამბერიძე",
-    "PersonalNumber": "01351001515",
-    "Phone": "511256955",
-    "Email": "sabajamberidze@gmail.com",
-    "Username": "saba",
-    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Id": "c6cd75e9-bb04-4a79-97a7-a3cc8c3d5f16",
+    "Name": "გიორგი",
+    "LastName": "ბერიძე",
+    "PersonalNumber": "15881399869",
+    "Phone": "599123456",
+    "Email": "giorgi.beridze@gmail.com",
+    "Username": "giorgi_b",
+    "PasswordHash": "1578AEA0859F2F78D9AD2B945F6EB807D94DCC57C404155BEE928FA16E9A2651",
     "Cards": [
       {
+        "type": "debit",
+        "Number": "4177848648876634",
+        "Balance": 3033.45
+      },
+      {
         "type": "credit",
-        "TypeName": "საკრედიტო (Credit)",
-        "MinimumBalance": -1000,
-        "RulesInfo": "საკრედიტო ლიმიტი: 1000 GEL (ბალანსი -1000-მდე შეიძლება ჩავიდეს).",
-        "Number": "5545670703456025",
-        "Balance": 300
+        "Number": "5400297875347787",
+        "Balance": 1010
       }
     ],
     "IsBlocked": false
   },
   {
-    "Id": "0172e0a0-3a7f-4f3a-b7d8-e0140a805c79",
-    "Name": "saba",
-    "LastName": "jamberidze",
-    "PersonalNumber": "10000000000",
-    "Phone": "598561023",
-    "Email": "saba@jamberidze.g.com",
-    "Username": "Saba_J",
-    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Id": "af67d461-e416-4207-9094-499602f0ee99",
+    "Name": "ნინო",
+    "LastName": "კვარაცხელია",
+    "PersonalNumber": "79730911417",
+    "Phone": "577234567",
+    "Email": "nino.kvaratskhelia@mail.ru",
+    "Username": "nino_k",
+    "PasswordHash": "7FFDAB54C5CC8ADFA47232EF51A5D2DEB8907E9836EBDB053A42107234B6FB19",
     "Cards": [
       {
-        "type": "credit",
-        "TypeName": "საკრედიტო (Credit)",
-        "MinimumBalance": -1000,
-        "RulesInfo": "საკრედიტო ლიმიტი: 1000 GEL (ბალანსი -1000-მდე შეიძლება ჩავიდეს).",
-        "Number": "5460563266626989",
-        "Balance": -100
-      },
-      {
         "type": "debit",
-        "TypeName": "სადებეტო (Debit)",
-        "RulesInfo": "ბალანსი 0-ზე ქვემოთ ვერ დაეშვება (მხოლოდ საკუთარი თანხის ხარჯვა).",
-        "Number": "4731998673688509",
-        "Balance": 0
+        "Number": "4680457178472671",
+        "Balance": 1955
       }
     ],
     "IsBlocked": false
   },
   {
-    "Id": "cf92fcae-0b7e-4cac-b82f-205107b31987",
-    "Name": "Saba",
-    "LastName": "Jamberidze",
-    "PersonalNumber": "12345678911",
-    "Phone": "599999999",
-    "Email": "Saba@mail.com",
-    "Username": "Saba_J2",
-    "PasswordHash": "03AC674216F3E15C761EE1A5E255F067953623C8B388B4459E13F978D7C846F4",
+    "Id": "4ac87fc0-89be-4c1c-8eb5-140f16f44881",
+    "Name": "დავით",
+    "LastName": "მაისურაძე",
+    "PersonalNumber": "75364556815",
+    "Phone": "555345678",
+    "Email": "davit.maisuradze@gmail.com",
+    "Username": "davit_m",
+    "PasswordHash": "1223A615FE3BE3918F2E7BC69BDFFAB1561E6C3498398FED03F55572338932F2",
     "Cards": [
       {
         "type": "debit",
-        "TypeName": "სადებეტო (Debit)",
-        "RulesInfo": "ბალანსი 0-ზე ქვემოთ ვერ დაეშვება (მხოლოდ საკუთარი თანხის ხარჯვა).",
-        "Number": "4539917628603864",
-        "Balance": 0
+        "Number": "4475136270107981",
+        "Balance": 1633.97
       },
       {
-        "type": "credit",
-        "TypeName": "საკრედიტო (Credit)",
-        "MinimumBalance": -1000,
-        "RulesInfo": "საკრედიტო ლიმიტი: 1000 GEL (ბალანსი -1000-მდე შეიძლება ჩავიდეს).",
-        "Number": "5119373458931415",
-        "Balance": 200
+        "type": "debit",
+        "Number": "4933190845205997",
+        "Balance": 1950
       }
     ],
     "IsBlocked": false
+  },
+  {
+    "Id": "8df05f25-95f1-4a51-a416-86cd66160227",
+    "Name": "ანა",
+    "LastName": "წერეთელი",
+    "PersonalNumber": "47294055761",
+    "Phone": "591456789",
+    "Email": "ana.tsereteli@yahoo.com",
+    "Username": "ana_ts",
+    "PasswordHash": "A5A965AD9A654BC5CC086C47196CB0707180DE605B762CC097639035CC864D49",
+    "Cards": [
+      {
+        "type": "debit",
+        "Number": "4283792984162294",
+        "Balance": 3220
+      },
+      {
+        "type": "credit",
+        "Number": "5866283601610550",
+        "Balance": -430
+      }
+    ],
+    "IsBlocked": false
+  },
+  {
+    "Id": "8350a73f-7aac-419f-bb75-9e0fed1d9d16",
+    "Name": "ლევან",
+    "LastName": "გელაშვილი",
+    "PersonalNumber": "71689768469",
+    "Phone": "598567890",
+    "Email": "levan.gelashvili@gmail.com",
+    "Username": "levan_g",
+    "PasswordHash": "A7C4CACF18E8752D01EDC2D3DF2D180270BF096305661B5B345F9E38B3C21ADB",
+    "Cards": [
+      {
+        "type": "debit",
+        "Number": "4087547517799229",
+        "Balance": 715
+      }
+    ],
+    "IsBlocked": false
+  },
+  {
+    "Id": "3a9afa39-e261-434a-bb6b-c3c62475263c",
+    "Name": "მარიამ",
+    "LastName": "ჯავახიშვილი",
+    "PersonalNumber": "80932081967",
+    "Phone": "568678901",
+    "Email": "mariam.javakhishvili@gmail.com",
+    "Username": "mariam_j",
+    "PasswordHash": "6EEBBABDDF18FF9481F5FFFDE216C7E15735ABA87A04D4B4924B13C4DA3DF45D",
+    "Cards": [
+      {
+        "type": "debit",
+        "Number": "4836957931860320",
+        "Balance": 680
+      }
+    ],
+    "IsBlocked": true
   }
 ]

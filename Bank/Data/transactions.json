@@ -1,33 +1,657 @@
 [
   {
-    "Id": "212ed402-b6e2-4ffb-b11c-61dee3aa260a",
-    "Date": "2026-12-04T06:39:55.7986616+04:00",
+    "Id": "5c2472e5-f9e6-4abf-b50f-9e6c6629bc24",
+    "Date": "2026-06-12T11:30:00.3900916+04:00",
     "Type": "Deposit",
-    "CardNumber": "5460563266626989",
+    "CardNumber": "4475136270107981",
+    "Amount": 900,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "57fbeeeb-4698-45d2-943c-c5318fc460a1",
+    "Date": "2026-06-15T11:30:00.3371874+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4283792984162294",
+    "Amount": 3200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "a3132dd6-7592-41d6-9bee-8f775fee13c8",
+    "Date": "2026-06-17T11:30:00.7676586+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4177848648876634",
+    "Amount": 2500,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "e5a34078-795c-4b9b-8fba-5e788c7ddcd4",
+    "Date": "2026-06-19T11:30:00.9740511+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4680457178472671",
+    "Amount": 1800,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "a0c5b20c-2885-4868-b01a-5d124febec70",
+    "Date": "2026-06-22T11:30:00.6887688+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5400297875347787",
+    "Amount": 300,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "015c1d5c-e4cf-4d0e-bc1f-9183275e1a38",
+    "Date": "2026-06-27T11:30:00.5946386+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4933190845205997",
+    "Amount": 1200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "85f23fa0-d5c6-4ee3-b49b-8c8dd0522fff",
+    "Date": "2026-07-07T11:30:00.6850588+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5866283601610550",
     "Amount": 200,
     "Description": "შეტანა"
   },
   {
-    "Id": "dc652ee8-d7b5-4153-afe6-120668ad33e4",
-    "Date": "2026-12-04T06:43:56.7896358+04:00",
-    "Type": "TransferOut",
-    "CardNumber": "5460563266626989",
-    "Amount": 300,
-    "Description": "→ საბა ჯამბერიძე"
-  },
-  {
-    "Id": "c45f6d51-fd42-460a-8c23-05a075942c2a",
-    "Date": "2026-12-04T06:43:56.7960169+04:00",
-    "Type": "TransferIn",
-    "CardNumber": "5545670703456025",
-    "Amount": 300,
-    "Description": "← saba jamberidze"
-  },
-  {
-    "Id": "2a50518f-477b-40d8-ace2-f8e528f6bf8f",
-    "Date": "2026-12-04T12:06:44.7660363+04:00",
+    "Id": "2c2dba9d-a39d-4086-899a-0307cb9d2149",
+    "Date": "2026-07-12T15:06:44.1412764+04:00",
     "Type": "Deposit",
-    "CardNumber": "5119373458931415",
+    "CardNumber": "4933190845205997",
+    "Amount": 100,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "bb235be2-8bf6-437b-9f6f-6b2c4c8da302",
+    "Date": "2026-07-13T16:40:32.4446211+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 40,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "19cada68-bd51-4018-b6f7-b3d02351628d",
+    "Date": "2026-07-17T11:30:00.0307902+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4087547517799229",
+    "Amount": 600,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "d9452ba0-d98d-4098-b795-587b888debe9",
+    "Date": "2026-07-18T16:36:56.9770853+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4283792984162294",
+    "Amount": 100,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "f49e72ce-0b6d-4a44-9297-d61b4e8494fb",
+    "Date": "2026-07-22T16:03:31.6598076+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4933190845205997",
+    "Amount": 120,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "f8993660-f690-4f31-89fa-a7fb616dd027",
+    "Date": "2026-07-27T11:30:00.8667041+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4836957931860320",
+    "Amount": 450,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "28759158-a969-4d91-a4e0-3f97cfe24ae2",
+    "Date": "2026-07-27T12:30:55.8535601+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4283792984162294",
+    "Amount": 150,
+    "Description": "→ დავით მაისურაძე"
+  },
+  {
+    "Id": "bb8a1881-2453-4e4c-95e5-bc121adc2207",
+    "Date": "2026-07-27T12:30:56.6529890+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4933190845205997",
+    "Amount": 150,
+    "Description": "← ანა წერეთელი"
+  },
+  {
+    "Id": "4f77abb9-42ed-4fa9-8c28-54175567761f",
+    "Date": "2026-08-01T06:42:31.0697740+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5400297875347787",
+    "Amount": 50,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "c988cfd5-a98a-43d1-97bc-9f31bcc1a936",
+    "Date": "2026-08-02T13:30:00.3183925+04:00",
+    "Type": "LoanPayout",
+    "CardNumber": "4475136270107981",
+    "Amount": 300,
+    "Description": "სესხის ჩარიცხვა"
+  },
+  {
+    "Id": "4b983f0b-4afc-49d6-a61f-1bf92986a329",
+    "Date": "2026-08-03T20:56:21.9079247+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5400297875347787",
+    "Amount": 60,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "f906699e-224e-429f-9b72-fcc5491bb117",
+    "Date": "2026-08-08T10:52:39.6519825+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4177848648876634",
+    "Amount": 50,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "a13bb87b-bf3b-4167-b9e2-e7d0304e74d2",
+    "Date": "2026-08-08T14:53:58.0158525+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4475136270107981",
+    "Amount": 90,
+    "Description": "→ ანა წერეთელი"
+  },
+  {
+    "Id": "7ae212b5-a5d5-4dd0-9b1f-9d08d8e93ef6",
+    "Date": "2026-08-08T14:53:59.7090939+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4283792984162294",
+    "Amount": 90,
+    "Description": "← დავით მაისურაძე"
+  },
+  {
+    "Id": "e6f1cf5f-c5ba-4cf1-8fe7-a42a5b0c691d",
+    "Date": "2026-08-09T00:42:42.9015623+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4475136270107981",
+    "Amount": 200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "078e2649-8425-4d88-b8d3-b1862bbf2273",
+    "Date": "2026-08-15T22:15:51.3013575+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4177848648876634",
+    "Amount": 45,
+    "Description": "→ ნინო კვარაცხელია"
+  },
+  {
+    "Id": "29f7d734-250e-4c17-8a02-3907508e5b36",
+    "Date": "2026-08-15T22:15:52.0476776+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4680457178472671",
+    "Amount": 45,
+    "Description": "← გიორგი ბერიძე"
+  },
+  {
+    "Id": "aaee910c-83d6-477d-9ddf-e2b6e31f0b44",
+    "Date": "2026-08-17T20:20:47.0033431+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4475136270107981",
+    "Amount": 300,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "5e35055f-1048-4dfa-9fe2-fe3ed7879ce4",
+    "Date": "2026-08-20T08:29:24.5077604+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4087547517799229",
+    "Amount": 60,
+    "Description": "→ ნინო კვარაცხელია"
+  },
+  {
+    "Id": "997898f0-277b-4be5-8839-cef1375850f0",
+    "Date": "2026-08-20T08:29:25.4163351+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4680457178472671",
+    "Amount": 60,
+    "Description": "← ლევან გელაშვილი"
+  },
+  {
+    "Id": "5387d29c-fc2b-432c-9b34-73342063e843",
+    "Date": "2026-08-23T02:13:33.8129648+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4680457178472671",
+    "Amount": 60,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "ba040a94-d651-4f5a-9fbc-fb2c1b7e243a",
+    "Date": "2026-08-23T04:42:23.1226936+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 80,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "4d2ecb65-9df0-4dde-8337-dda661963ad7",
+    "Date": "2026-08-26T18:04:02.1972144+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4836957931860320",
+    "Amount": 50,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "7fae0a6b-e8d4-4587-b971-084f59095c12",
+    "Date": "2026-08-27T13:30:00.2029013+04:00",
+    "Type": "LoanPayout",
+    "CardNumber": "4177848648876634",
+    "Amount": 1000,
+    "Description": "სესხის ჩარიცხვა"
+  },
+  {
+    "Id": "d421f543-3f3d-46be-84d9-ab128e3b5710",
+    "Date": "2026-08-29T06:33:04.6017607+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5400297875347787",
+    "Amount": 500,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "eaed9e29-74b8-446a-90b6-3899aefc1636",
+    "Date": "2026-09-01T13:30:00.9819959+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4475136270107981",
+    "Amount": 102.01,
+    "Description": "სესხის გადახდა (1/3)"
+  },
+  {
+    "Id": "c76f910c-11ac-44be-9521-f6525859b6d7",
+    "Date": "2026-09-02T06:03:44.1474161+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4087547517799229",
+    "Amount": 100,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "4fe0f36e-c728-47b1-beac-0d53cef48cda",
+    "Date": "2026-09-02T16:38:31.4451062+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4933190845205997",
+    "Amount": 30,
+    "Description": "→ გიორგი ბერიძე"
+  },
+  {
+    "Id": "2b186e16-39de-46d0-a97f-ee94c0d7c2df",
+    "Date": "2026-09-02T16:38:32.5452629+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4177848648876634",
+    "Amount": 30,
+    "Description": "← დავით მაისურაძე"
+  },
+  {
+    "Id": "54eb1e9f-8fc3-4287-819b-0c586ebea6fb",
+    "Date": "2026-09-03T17:59:37.5413900+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4283792984162294",
+    "Amount": 150,
+    "Description": "→ გიორგი ბერიძე"
+  },
+  {
+    "Id": "a8347fb4-b94e-43d4-a5ea-919ce83811ee",
+    "Date": "2026-09-03T17:59:38.8274426+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4177848648876634",
+    "Amount": 150,
+    "Description": "← ანა წერეთელი"
+  },
+  {
+    "Id": "324ce2dd-2d3f-4bf3-904d-7d95672f8dab",
+    "Date": "2026-09-08T14:00:13.7767968+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4283792984162294",
+    "Amount": 100,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "eb74268f-b06c-4c63-9d8c-1b6f385d1c97",
+    "Date": "2026-09-09T13:46:11.5847641+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4680457178472671",
+    "Amount": 50,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "68e217ff-59a0-41a9-8984-e3cdc2425fce",
+    "Date": "2026-09-13T13:59:34.9896263+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4836957931860320",
+    "Amount": 120,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "711166cd-2785-4a3a-b67f-02fa61b25908",
+    "Date": "2026-09-13T16:44:49.9505464+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4087547517799229",
+    "Amount": 250,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "6e696346-20a9-48f0-bc71-bb9da826c069",
+    "Date": "2026-09-16T14:44:24.4490069+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4087547517799229",
+    "Amount": 80,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "51edc8e2-1e2b-4935-95ec-e6d354379b74",
+    "Date": "2026-09-24T19:00:12.4470387+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5400297875347787",
+    "Amount": 200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "437ccafb-71c7-4b67-9de5-6d3ad757944c",
+    "Date": "2026-09-26T13:30:00.2438774+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4177848648876634",
+    "Amount": 88.85,
+    "Description": "სესხის გადახდა (1/12)"
+  },
+  {
+    "Id": "3bfa9e9c-44a7-4da5-a07a-ffad8b8cc88a",
+    "Date": "2026-09-28T05:40:17.5566204+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5400297875347787",
+    "Amount": 80,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "c5bd74d1-8fb1-4a3d-a4ba-1ceff8e55871",
+    "Date": "2026-09-28T13:03:17.2067560+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4177848648876634",
+    "Amount": 45,
+    "Description": "→ ლევან გელაშვილი"
+  },
+  {
+    "Id": "7543ade1-930b-4eb6-8b20-cf984495c05b",
+    "Date": "2026-09-28T13:03:18.6731771+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4087547517799229",
+    "Amount": 45,
+    "Description": "← გიორგი ბერიძე"
+  },
+  {
+    "Id": "b76a1294-8cbb-4091-858f-7eb666426014",
+    "Date": "2026-09-30T23:40:50.5522554+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 40,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "185251bd-563a-447e-a8df-7da7ac92ece8",
+    "Date": "2026-10-01T04:31:19.8299427+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4836957931860320",
+    "Amount": 200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "a20b6436-d8ec-486b-ad9e-a62ae896319b",
+    "Date": "2026-10-01T13:30:00.9167258+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4475136270107981",
+    "Amount": 102.01,
+    "Description": "სესხის გადახდა (2/3)"
+  },
+  {
+    "Id": "5a272fcb-6ca7-4c2e-b5bc-df3c8445d1a4",
+    "Date": "2026-10-05T19:28:55.5543955+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4680457178472671",
+    "Amount": 60,
+    "Description": "→ დავით მაისურაძე"
+  },
+  {
+    "Id": "b974a4a0-6656-4638-ac42-92b60f5e378f",
+    "Date": "2026-10-05T19:28:56.2901946+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4475136270107981",
+    "Amount": 60,
+    "Description": "← ნინო კვარაცხელია"
+  },
+  {
+    "Id": "b3a2159e-8f15-49f2-845d-b50502b12374",
+    "Date": "2026-10-06T12:16:00.4230777+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 100,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "a4f53734-9436-48f7-9581-ebc2216ef2d4",
+    "Date": "2026-10-07T05:56:14.6956210+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4836957931860320",
+    "Amount": 200,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "79d762c9-cd55-43de-8738-3358d53a5eba",
+    "Date": "2026-10-07T09:13:45.8102014+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4177848648876634",
+    "Amount": 100,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "c1dc73de-0999-4f46-8302-4fa456b817fe",
+    "Date": "2026-10-12T00:55:34.3688825+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4680457178472671",
+    "Amount": 250,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "da159d43-a922-490e-9eef-616aa2e29977",
+    "Date": "2026-10-16T11:03:30.4507101+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4087547517799229",
+    "Amount": 90,
+    "Description": "→ ნინო კვარაცხელია"
+  },
+  {
+    "Id": "358fb7fc-c79f-4652-848d-c233539cf42a",
+    "Date": "2026-10-16T11:03:31.7669479+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4680457178472671",
+    "Amount": 90,
+    "Description": "← ლევან გელაშვილი"
+  },
+  {
+    "Id": "a152cfd1-9f71-410e-86e3-897a83d335a6",
+    "Date": "2026-10-17T13:09:05.6198079+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4283792984162294",
+    "Amount": 20,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "300a0066-b143-48ce-8e46-9e6f14388e02",
+    "Date": "2026-10-18T07:13:50.9042268+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4283792984162294",
+    "Amount": 250,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "1878c0bf-fb8a-47f1-82ea-a918c4d92cd9",
+    "Date": "2026-10-20T05:38:07.2614343+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5866283601610550",
+    "Amount": 250,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "f16e49b1-382a-416a-b8e9-83d95479cbec",
+    "Date": "2026-10-21T02:45:17.7775634+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4933190845205997",
+    "Amount": 150,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "2bb8159d-ac53-4842-9b28-31e134d4b99c",
+    "Date": "2026-10-22T13:06:10.5191677+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5866283601610550",
+    "Amount": 300,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "b63a6bc0-6ac3-424d-914f-e82d15938452",
+    "Date": "2026-10-23T19:56:33.8754364+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4177848648876634",
+    "Amount": 40,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "221cd724-8f24-414b-96cc-afffae5f364a",
+    "Date": "2026-10-25T05:25:31.1812877+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4177848648876634",
+    "Amount": 120,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "6b66b0d9-f064-476c-8558-0af0073ef472",
+    "Date": "2026-10-26T07:36:01.0746235+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4933190845205997",
+    "Amount": 500,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "836fe72a-bbf7-498f-8cdc-06ee2f6d1485",
+    "Date": "2026-10-26T13:30:00.3881475+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4177848648876634",
+    "Amount": 88.85,
+    "Description": "სესხის გადახდა (2/12)"
+  },
+  {
+    "Id": "78845e1f-e913-48da-b188-32d1fd07b7ca",
+    "Date": "2026-10-31T13:30:00.5725494+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4475136270107981",
+    "Amount": 102.01,
+    "Description": "სესხის გადახდა (3/3)"
+  },
+  {
+    "Id": "9b4a8d0a-515c-4a27-98f0-080057f36ca6",
+    "Date": "2026-11-07T23:01:13.8047903+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4475136270107981",
+    "Amount": 100,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "53b87501-e21d-49b4-bd02-487e415e9732",
+    "Date": "2026-11-09T13:56:34.4196018+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4177848648876634",
+    "Amount": 120,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "221ba4c4-7d70-43e1-a4c2-cc1c09662f39",
+    "Date": "2026-11-13T08:15:59.0365309+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4680457178472671",
+    "Amount": 120,
+    "Description": "→ დავით მაისურაძე"
+  },
+  {
+    "Id": "40fc7f1b-5dbe-45b9-8f17-6b347b0dc700",
+    "Date": "2026-11-13T08:16:00.7820145+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4475136270107981",
+    "Amount": 120,
+    "Description": "← ნინო კვარაცხელია"
+  },
+  {
+    "Id": "8325ae95-460c-4e06-9e17-36fd32e03cee",
+    "Date": "2026-11-17T03:14:09.6709644+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4680457178472671",
+    "Amount": 60,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "0ddf3e1d-94ed-4f68-b7e2-21464dd75f67",
+    "Date": "2026-11-17T15:17:58.6893064+04:00",
+    "Type": "Deposit",
+    "CardNumber": "4475136270107981",
+    "Amount": 250,
+    "Description": "შეტანა"
+  },
+  {
+    "Id": "b8d92d95-b9d3-4bd2-9086-a15edce937e4",
+    "Date": "2026-11-24T21:24:45.8538950+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 20,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "dba6f478-c40e-4498-8842-f8bcae9b41ba",
+    "Date": "2026-11-25T02:43:29.5009775+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "4087547517799229",
+    "Amount": 50,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "17395086-9dcd-4c96-bb8b-7da0fb24efdb",
+    "Date": "2026-11-25T13:30:00.8550241+04:00",
+    "Type": "LoanRepayment",
+    "CardNumber": "4177848648876634",
+    "Amount": 88.85,
+    "Description": "სესხის გადახდა (3/12)"
+  },
+  {
+    "Id": "533996d9-9888-4a67-85be-d1d2f975cc37",
+    "Date": "2026-11-29T06:07:30.8207994+04:00",
+    "Type": "TransferOut",
+    "CardNumber": "4177848648876634",
+    "Amount": 60,
+    "Description": "→ ნინო კვარაცხელია"
+  },
+  {
+    "Id": "5c2e2826-56f0-41e4-a91a-562e516438f3",
+    "Date": "2026-11-29T06:07:31.3039374+04:00",
+    "Type": "TransferIn",
+    "CardNumber": "4680457178472671",
+    "Amount": 60,
+    "Description": "← გიორგი ბერიძე"
+  },
+  {
+    "Id": "dd0e4de9-8fe2-4a24-bd25-af7c13fc42ee",
+    "Date": "2026-12-01T11:30:00.2925067+04:00",
+    "Type": "Withdrawal",
+    "CardNumber": "5866283601610550",
+    "Amount": 900,
+    "Description": "გამოტანა"
+  },
+  {
+    "Id": "f28d937a-f6c5-4bc1-81ea-df91c263064f",
+    "Date": "2026-12-02T17:57:24.8858251+04:00",
+    "Type": "Deposit",
+    "CardNumber": "5400297875347787",
     "Amount": 200,
     "Description": "შეტანა"
   }

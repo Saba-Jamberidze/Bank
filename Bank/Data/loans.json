@@ -1,14 +1,50 @@
 [
   {
-    "Id": "e6fe5535-29e0-44e5-98c5-a0318bdc60c0",
-    "ClientId": "0172e0a0-3a7f-4f3a-b7d8-e0140a805c79",
-    "CardNumber": "4731998673688509",
-    "Principal": 200,
+    "Id": "d6c769cb-ee53-4f03-8b75-d02aa5f27419",
+    "ClientId": "c6cd75e9-bb04-4a79-97a7-a3cc8c3d5f16",
+    "CardNumber": "4177848648876634",
+    "Principal": 1000,
     "AnnualRatePercent": 12,
     "Months": 12,
-    "MonthlyPayment": 17.77,
-    "RequestedAt": "2026-12-04T10:58:56.9819715+04:00",
+    "MonthlyPayment": 88.85,
+    "RequestedAt": "2026-08-26T11:30:00.8733249+04:00",
+    "Status": "Approved",
+    "PaidInstallments": 3
+  },
+  {
+    "Id": "c134a79b-de3b-4dd3-b3aa-881e0c56037f",
+    "ClientId": "af67d461-e416-4207-9094-499602f0ee99",
+    "CardNumber": "4680457178472671",
+    "Principal": 500,
+    "AnnualRatePercent": 12,
+    "Months": 6,
+    "MonthlyPayment": 86.27,
+    "RequestedAt": "2026-12-03T08:30:00.6422797+04:00",
     "Status": "Pending",
+    "PaidInstallments": 0
+  },
+  {
+    "Id": "b600860c-7bdc-4d55-b043-74b3a40eecb5",
+    "ClientId": "4ac87fc0-89be-4c1c-8eb5-140f16f44881",
+    "CardNumber": "4475136270107981",
+    "Principal": 300,
+    "AnnualRatePercent": 12,
+    "Months": 3,
+    "MonthlyPayment": 102.01,
+    "RequestedAt": "2026-08-01T11:30:00.1784495+04:00",
+    "Status": "Paid",
+    "PaidInstallments": 3
+  },
+  {
+    "Id": "210f4de3-053d-42cb-a0b8-9bcbadbafed0",
+    "ClientId": "8df05f25-95f1-4a51-a416-86cd66160227",
+    "CardNumber": "4283792984162294",
+    "Principal": 5000,
+    "AnnualRatePercent": 12,
+    "Months": 24,
+    "MonthlyPayment": 235.37,
+    "RequestedAt": "2026-10-25T11:30:00.3604478+04:00",
+    "Status": "Rejected",
     "PaidInstallments": 0
   }
 ]
